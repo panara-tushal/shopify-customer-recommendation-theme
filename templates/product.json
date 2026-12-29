@@ -12,6 +12,10 @@
     "main": {
       "type": "main-product",
       "blocks": {
+        "judge_me_reviews_preview_badge_BwbKNT": {
+          "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {}
+        },
         "vendor": {
           "type": "text",
           "settings": {
@@ -61,9 +65,9 @@
             "form_id": "1013763",
             "text_color": "#202020",
             "button_background_color": "#202020",
-            "button_label_color": "#FFFFFF",
-            "links_color": "#1878B9",
-            "errors_color": "#E02229",
+            "button_label_color": "#ffffff",
+            "links_color": "#1878b9",
+            "errors_color": "#e02229",
             "text_alignment": "center",
             "form_alignment": "center",
             "padding_top": 0,
@@ -74,6 +78,7 @@
         }
       },
       "block_order": [
+        "judge_me_reviews_preview_badge_BwbKNT",
         "vendor",
         "title",
         "price",
@@ -132,16 +137,19 @@
       ],
       "settings": {
         "title": "Frequently Asked Questions",
+        "subtitle": "",
         "open_first": true,
         "allow_multiple": false,
         "full_width": false,
         "page_width": 1200,
+        "background_color": "",
         "padding_top": 36,
         "padding_bottom": 36,
         "tablet_padding_top": 36,
         "tablet_padding_bottom": 36,
         "mobile_padding_top": 36,
-        "mobile_padding_bottom": 36
+        "mobile_padding_bottom": 36,
+        "custom_class": ""
       }
     },
     "related-products": {
