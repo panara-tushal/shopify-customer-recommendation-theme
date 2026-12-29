@@ -1,0 +1,205 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "tile_hero": {
+      "type": "bc-tile-hero",
+      "blocks": {
+        "slide_1": {
+          "type": "slide",
+          "settings": {
+            "link": ""
+          }
+        },
+        "slide_2": {
+          "type": "slide",
+          "settings": {
+            "link": ""
+          }
+        },
+        "slide_3": {
+          "type": "slide",
+          "settings": {
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide_1",
+        "slide_2",
+        "slide_3"
+      ],
+      "settings": {
+        "desktop_height": 100,
+        "mobile_height": 80,
+        "gap": 5,
+        "gap_mobile": 3,
+        "gap_color": "#ffffff",
+        "overlay_opacity": 0,
+        "animate_gap": true,
+        "autoplay": true,
+        "interval": 4,
+        "transition_duration": 900,
+        "stagger": 120,
+        "blur": 14,
+        "heading": "",
+        "heading_size": 56,
+        "text": "",
+        "button_label": "",
+        "button_link": "",
+        "content_position": "bottom-left",
+        "text_color": "#ffffff",
+        "background_color": "#ffffff",
+        "font": "inter_n7",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "custom_class": ""
+      }
+    },
+    "coverflow_collection": {
+      "type": "bc-coverflow-collection",
+      "blocks": {
+        "product_hVLEtj": {
+          "type": "product",
+          "settings": {
+            "product": "",
+            "image": "shopify://shop_images/model_base.png",
+            "side_image": "shopify://shop_images/brown_tee.png",
+            "label": ""
+          }
+        },
+        "product_QmHkrx": {
+          "type": "product",
+          "settings": {
+            "product": "",
+            "image": "shopify://shop_images/model_base.png",
+            "side_image": "shopify://shop_images/white_horse_tee.png",
+            "label": ""
+          }
+        },
+        "product_Rg8CpM": {
+          "type": "product",
+          "settings": {
+            "product": "",
+            "image": "shopify://shop_images/model_base.png",
+            "side_image": "shopify://shop_images/red_tee.png",
+            "label": ""
+          }
+        },
+        "product_dUfQU6": {
+          "type": "product",
+          "settings": {
+            "product": "",
+            "image": "shopify://shop_images/model_base.png",
+            "side_image": "shopify://shop_images/blue_tee.png",
+            "label": ""
+          }
+        },
+        "product_cWk8EQ": {
+          "type": "product",
+          "settings": {
+            "product": "",
+            "image": "shopify://shop_images/model_base.png",
+            "side_image": "shopify://shop_images/black_poison_tee.png",
+            "label": ""
+          }
+        },
+        "product_9CdzkP": {
+          "type": "product",
+          "settings": {
+            "product": "",
+            "image": "shopify://shop_images/model_base.png",
+            "side_image": "shopify://shop_images/white_tee.png",
+            "label": ""
+          }
+        }
+      },
+      "block_order": [
+        "product_hVLEtj",
+        "product_QmHkrx",
+        "product_Rg8CpM",
+        "product_dUfQU6",
+        "product_cWk8EQ",
+        "product_9CdzkP"
+      ],
+      "settings": {
+        "heading": "Creatures of\nParadise",
+        "heading_size": 52,
+        "text": "<p>Designed for movement.<br/>Built for every moment.</p>",
+        "button_label": "",
+        "button_link": "",
+        "collection": "creatures-of-paradise",
+        "products_limit": 5,
+        "start_slide": 3,
+        "main_image": 1,
+        "side_image": 1,
+        "blend_images": true,
+        "pin_on_scroll": true,
+        "scroll_per_product": 70,
+        "loop": false,
+        "desktop_height": 92,
+        "mobile_height": 80,
+        "image_height": 88,
+        "image_height_mobile": 62,
+        "spacing": 33,
+        "spacing_mobile": 62,
+        "side_scale": 62,
+        "side_opacity": 35,
+        "transition_duration": 900,
+        "show_label": true,
+        "label_type": "prefix",
+        "label_prefix": "Tee",
+        "show_counter": true,
+        "show_arrows": false,
+        "background_color": "#ffffff",
+        "text_color": "#0a0a0a",
+        "muted_color": "#8a8a8a",
+        "font": "inter_n7",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "custom_class": ""
+      }
+    },
+    "zip_reveal": {
+      "type": "bc-zip-reveal",
+      "settings": {
+        "dim_opacity": 35,
+        "heading": "Bonkers\nCorner",
+        "heading_size": 9.5,
+        "heading_size_mobile": 15,
+        "heading_opacity": 100,
+        "fade_heading": true,
+        "subheading": "about us",
+        "reveal_text": "Unisex streetwear with bold graphics, heavyweight fabrics, and refined details. Designed for effortless everyday wear.",
+        "reveal_size": 44,
+        "button_label": "",
+        "button_link": "",
+        "scroll_length": 300,
+        "open_distance": 50,
+        "start_open": 0,
+        "seam_width": 0,
+        "seam_color": "#ffffff",
+        "desktop_height": 100,
+        "mobile_height": 100,
+        "background_color": "#000000",
+        "text_color": "#ffffff",
+        "font": "inter_n7",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "custom_class": ""
+      }
+    }
+  },
+  "order": [
+    "tile_hero",
+    "coverflow_collection",
+    "zip_reveal"
+  ]
+}

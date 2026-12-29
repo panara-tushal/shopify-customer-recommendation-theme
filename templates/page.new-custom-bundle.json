@@ -1,0 +1,42 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "bonkers_everyday_joggers_bGAKQB": {
+      "type": "bonkers-everyday-joggers",
+      "name": "Bonkers Everyday Joggers",
+      "settings": {
+        "show_ticker": true,
+        "ticker_text_1": "500,000+ GUYS ACROSS INDIA",
+        "ticker_text_2": "PAY ON DELIVERY",
+        "ticker_text_3": "5% OFF PREPAID ORDERS",
+        "ticker_text_4": "DELIVERED IN 4 TO 7 WORKING DAYS",
+        "ticker_text_5": "FREE EXCHANGE WITHIN 15 DAYS",
+        "ticker_text_6": "90-DAY STITCH & FABRIC COVER",
+        "product_title": "BLACK EVERYDAY JOGGERS",
+        "compare_price": "Rs.1,499.00",
+        "sale_price": "Rs.1,399.00",
+        "save_text": "SAVE 7%"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "bonkers_everyday_joggers_bGAKQB"
+  ]
+}

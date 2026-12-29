@@ -1,0 +1,832 @@
+{%- liquid
+  assign slides = section.blocks | where: 'type', 'slide'
+  assign font = section.settings.font
+
+  assign fetch_priority = 'high'
+  if section.index > 1
+    assign fetch_priority = 'auto'
+  endif
+-%}
+
+{% style %}
+  {{ font | font_face: font_display: 'swap' }}
+  {{ font | font_modify: 'weight', '400' | font_face: font_display: 'swap' }}
+
+  #{{ section.id }} {
+    --bc-th-height: {{ section.settings.mobile_height }}svh;
+    --bc-th-gap: {{ section.settings.gap_mobile }}px;
+    --bc-th-gap-color: {{ section.settings.gap_color }};
+    --bc-th-text: {{ section.settings.text_color }};
+    --bc-th-overlay: {{ section.settings.overlay_opacity | divided_by: 100.0 }};
+    --bc-th-duration: {{ section.settings.transition_duration }}ms;
+    --bc-th-stagger: {{ section.settings.stagger }}ms;
+    --bc-th-blur: {{ section.settings.blur }}px;
+    --bc-th-heading-size: {{ section.settings.heading_size | times: 0.6 | round }}px;
+    font-family: {{ font.family }}, {{ font.fallback_families }};
+    background: {{ section.settings.background_color }};
+  }
+
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.72 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.72 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    #{{ section.id }} {
+      --bc-th-height: {{ section.settings.desktop_height }}vh;
+      --bc-th-gap: {{ section.settings.gap }}px;
+      --bc-th-heading-size: {{ section.settings.heading_size }}px;
+    }
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{% endstyle %}
+
+<bc-tile-hero
+  id="{{ section.id }}"
+  class="bc-tile-hero section-{{ section.id }}-padding{% if section.settings.animate_gap %} bc-tile-hero--draw{% endif %} {{ section.settings.custom_class }}"
+  data-autoplay="{{ section.settings.autoplay }}"
+  data-interval="{{ section.settings.interval | times: 1000 }}"
+>
+  <div class="bc-tile-hero__grid">
+    {%- for tile in (0..4) -%}
+      <div class="bc-tile-hero__tile bc-tile-hero__tile--{{ tile }}">
+        {%- for block in slides -%}
+          {%- liquid
+            assign image = block.settings.image | default: block.settings.mobile_image
+            assign loading = 'lazy'
+            if forloop.first
+              assign loading = 'eager'
+            endif
+          -%}
+          <div
+            class="bc-tile-hero__slide{% if forloop.first %} is-active{% endif %}"
+            data-slide="{{ forloop.index0 }}"
+            {% if tile == 0 %}
+              {{ block.shopify_attributes }}
+            {% endif %}
+          >
+            {%- if image != blank -%}
+              <picture>
+                {%- if block.settings.image != blank and block.settings.mobile_image != blank -%}
+                  <source
+                    media="(max-width: 749px)"
+                    srcset="{{ block.settings.mobile_image | image_url: width: 480 }} 480w, {{ block.settings.mobile_image | image_url: width: 780 }} 780w, {{ block.settings.mobile_image | image_url: width: 1100 }} 1100w"
+                    sizes="100vw"
+                  >
+                {%- endif -%}
+                {%- capture image_alt -%}{% if tile == 0 %}{{ image.alt | escape }}{% endif %}{%- endcapture -%}
+                {%- capture image_style -%}object-position: {{ image.presentation.focal_point }};{%- endcapture -%}
+                {{
+                  image
+                  | image_url: width: 2400
+                  | image_tag:
+                    widths: '780, 1100, 1500, 1950, 2400',
+                    sizes: '100vw',
+                    loading: loading,
+                    fetchpriority: fetch_priority,
+                    alt: image_alt,
+                    class: 'bc-tile-hero__image',
+                    style: image_style
+                }}
+              </picture>
+            {%- else -%}
+              {{ 'lifestyle-1' | placeholder_svg_tag: 'bc-tile-hero__image placeholder-svg' }}
+            {%- endif -%}
+          </div>
+        {%- else -%}
+          <div class="bc-tile-hero__slide is-active" data-slide="0">
+            {{ 'lifestyle-1' | placeholder_svg_tag: 'bc-tile-hero__image placeholder-svg' }}
+          </div>
+        {%- endfor -%}
+
+        {%- if tile == 3 -%}
+          {%- if section.settings.accent_video != blank -%}
+            <div class="bc-tile-hero__accent">
+              {{
+                section.settings.accent_video
+                | video_tag: image_size: '900x', autoplay: true, loop: true, muted: true, controls: false, playsinline: true
+              }}
+            </div>
+          {%- elsif section.settings.accent_image != blank -%}
+            <div class="bc-tile-hero__accent">
+              {{
+                section.settings.accent_image
+                | image_url: width: 1200
+                | image_tag: widths: '480, 780, 1200', sizes: '(min-width: 750px) 34vw, 34vw', loading: 'lazy', alt: ''
+              }}
+            </div>
+          {%- endif -%}
+        {%- endif -%}
+      </div>
+    {%- endfor -%}
+
+    {%- for block in slides -%}
+      {%- if block.settings.link != blank -%}
+        <a
+          class="bc-tile-hero__link{% if forloop.first %} is-active{% endif %}"
+          href="{{ block.settings.link }}"
+          data-slide="{{ forloop.index0 }}"
+          aria-label="{{ block.settings.image.alt | default: section.settings.heading | default: 'View' | strip_html | escape }}"
+        ></a>
+      {%- endif -%}
+    {%- endfor -%}
+
+    {%- if section.settings.heading != blank
+      or section.settings.text != blank
+      or section.settings.button_label != blank
+    -%}
+      <div class="bc-tile-hero__content bc-tile-hero__content--{{ section.settings.content_position }}">
+        {%- if section.settings.heading != blank -%}
+          <h2 class="bc-tile-hero__heading">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+        {%- if section.settings.text != blank -%}
+          <div class="bc-tile-hero__text">{{ section.settings.text }}</div>
+        {%- endif -%}
+        {%- if section.settings.button_label != blank -%}
+          <a
+            class="bc-tile-hero__button"
+            {% if section.settings.button_link != blank %}
+              href="{{ section.settings.button_link }}"
+            {% else %}
+              role="link" aria-disabled="true"
+            {% endif %}
+          >
+            {{- section.settings.button_label | escape -}}
+          </a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</bc-tile-hero>
+
+{% stylesheet %}
+  @property --bc-th-g {
+    syntax: '<length>';
+    inherits: true;
+    initial-value: 0px;
+  }
+
+  .bc-tile-hero {
+    display: block;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  .bc-tile-hero,
+  .bc-tile-hero *,
+  .bc-tile-hero *::before,
+  .bc-tile-hero *::after {
+    box-sizing: border-box;
+  }
+
+  /* Five tiles in a pinwheel on a 3 x 3 grid. Every tile shows its own slice of one full-size image. */
+  .bc-tile-hero__grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    gap: var(--bc-th-g);
+    width: 100%;
+    height: var(--bc-th-height);
+    min-height: 360px;
+    overflow: hidden;
+    background: var(--bc-th-gap-color);
+    container-type: size;
+    --bc-th-g: var(--bc-th-gap);
+    transition: --bc-th-g 1.1s cubic-bezier(0.7, 0, 0.2, 1) 0.5s;
+  }
+  /* The tile lines draw in when the section first comes into view */
+  .bc-tile-hero--draw:not(.is-inview) .bc-tile-hero__grid {
+    --bc-th-g: 0px;
+  }
+  .bc-tile-hero__tile {
+    position: relative;
+    overflow: hidden;
+    background: var(--bc-th-gap-color);
+  }
+  .bc-tile-hero__tile--0 {
+    grid-area: 1 / 1 / 2 / 3;
+    --bc-th-col: 0;
+    --bc-th-row: 0;
+    --bc-th-dx: -1;
+    --bc-th-dy: 0;
+    --bc-th-i: 0;
+  }
+  .bc-tile-hero__tile--1 {
+    grid-area: 1 / 3 / 3 / 4;
+    --bc-th-col: 2;
+    --bc-th-row: 0;
+    --bc-th-dx: 0;
+    --bc-th-dy: -1;
+    --bc-th-i: 1;
+  }
+  .bc-tile-hero__tile--2 {
+    grid-area: 2 / 2 / 3 / 3;
+    --bc-th-col: 1;
+    --bc-th-row: 1;
+    --bc-th-dx: 0;
+    --bc-th-dy: 0;
+    --bc-th-i: 2;
+  }
+  .bc-tile-hero__tile--3 {
+    grid-area: 2 / 1 / 4 / 2;
+    --bc-th-col: 0;
+    --bc-th-row: 1;
+    --bc-th-dx: 0;
+    --bc-th-dy: 1;
+    --bc-th-i: 3;
+  }
+  .bc-tile-hero__tile--4 {
+    grid-area: 3 / 2 / 4 / 4;
+    --bc-th-col: 1;
+    --bc-th-row: 2;
+    --bc-th-dx: 1;
+    --bc-th-dy: 0;
+    --bc-th-i: 4;
+  }
+
+  .bc-tile-hero__slide {
+    position: absolute;
+    inset: 0;
+    visibility: hidden;
+  }
+  .bc-tile-hero__slide.is-active,
+  .bc-tile-hero__slide.is-leaving {
+    visibility: visible;
+    z-index: 1;
+  }
+  .bc-tile-hero__slide.is-entering {
+    visibility: visible;
+    z-index: 2;
+    animation: bc-tile-hero-in var(--bc-th-duration) cubic-bezier(0.7, 0, 0.2, 1) both;
+    animation-delay: calc(var(--bc-th-i) * var(--bc-th-stagger));
+  }
+  .bc-tile-hero__tile--2 .bc-tile-hero__slide.is-entering {
+    animation-name: bc-tile-hero-fade;
+  }
+  .bc-tile-hero__slide picture {
+    display: contents;
+  }
+  .bc-tile-hero .bc-tile-hero__image {
+    position: absolute;
+    left: calc(var(--bc-th-col) * (100cqw + var(--bc-th-g)) / -3);
+    top: calc(var(--bc-th-row) * (100cqh + var(--bc-th-g)) / -3);
+    width: 100cqw;
+    height: 100cqh;
+    max-width: none;
+    object-fit: cover;
+  }
+  .bc-tile-hero__accent {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+  }
+  .bc-tile-hero__accent img,
+  .bc-tile-hero__accent video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+  }
+  .bc-tile-hero__grid::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    background: rgba(0, 0, 0, var(--bc-th-overlay));
+    pointer-events: none;
+  }
+
+  @keyframes bc-tile-hero-in {
+    from {
+      transform: translate(calc(var(--bc-th-dx) * 100%), calc(var(--bc-th-dy) * 100%));
+      filter: blur(var(--bc-th-blur));
+    }
+    55% {
+      filter: blur(var(--bc-th-blur));
+    }
+    to {
+      transform: none;
+      filter: none;
+    }
+  }
+  @keyframes bc-tile-hero-fade {
+    from {
+      opacity: 0;
+      filter: blur(var(--bc-th-blur));
+    }
+    to {
+      opacity: 1;
+      filter: none;
+    }
+  }
+
+  .bc-tile-hero__link {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    display: none;
+  }
+  .bc-tile-hero__link.is-active {
+    display: block;
+  }
+
+  /* Content */
+  .bc-tile-hero__content {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 24px 16px;
+    color: var(--bc-th-text);
+    pointer-events: none;
+  }
+  .bc-tile-hero__content > * {
+    margin: 0;
+    pointer-events: auto;
+  }
+  .bc-tile-hero__content--top-left {
+    justify-content: flex-start;
+    align-items: flex-start;
+    text-align: left;
+  }
+  .bc-tile-hero__content--middle-left {
+    justify-content: center;
+    align-items: flex-start;
+    text-align: left;
+  }
+  .bc-tile-hero__content--bottom-left {
+    justify-content: flex-end;
+    align-items: flex-start;
+    text-align: left;
+  }
+  .bc-tile-hero__content--middle-center {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+  .bc-tile-hero__content--bottom-center {
+    justify-content: flex-end;
+    align-items: center;
+    text-align: center;
+  }
+  .bc-tile-hero__content--bottom-right {
+    justify-content: flex-end;
+    align-items: flex-end;
+    text-align: right;
+  }
+  .bc-tile-hero .bc-tile-hero__heading {
+    font-family: inherit;
+    font-size: var(--bc-th-heading-size);
+    font-weight: 700;
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+    color: inherit;
+  }
+  .bc-tile-hero__text {
+    max-width: 420px;
+    font-size: 15px;
+    line-height: 1.4;
+  }
+  .bc-tile-hero__text p {
+    margin: 0;
+  }
+  .bc-tile-hero .bc-tile-hero__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 26px;
+    border: 1px solid currentColor;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: inherit;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+  .bc-tile-hero .bc-tile-hero__button:hover {
+    background: var(--bc-th-text);
+    color: #000;
+  }
+
+  @media screen and (min-width: 750px) {
+    .bc-tile-hero__content {
+      padding: 40px 37px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bc-tile-hero__slide.is-entering {
+      animation: none;
+    }
+    .bc-tile-hero__grid {
+      transition: none;
+    }
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  if (!customElements.get('bc-tile-hero')) {
+    customElements.define(
+      'bc-tile-hero',
+      class BcTileHero extends HTMLElement {
+        connectedCallback() {
+          this.tiles = Array.from(this.querySelectorAll('.bc-tile-hero__tile'));
+          this.links = Array.from(this.querySelectorAll('.bc-tile-hero__link'));
+          this.count = this.tiles.length ? this.tiles[0].querySelectorAll('.bc-tile-hero__slide').length : 0;
+          this.index = 0;
+          this.animating = false;
+          this.visible = false;
+          this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+          this.observer = new IntersectionObserver(
+            (entries) => {
+              this.visible = entries[0].isIntersecting;
+              if (this.visible) this.classList.add('is-inview');
+              this.visible ? this.play() : this.pause();
+            },
+            { threshold: 0.2 }
+          );
+          this.observer.observe(this);
+
+          if (this.count < 2) return;
+
+          if (window.Shopify && Shopify.designMode) {
+            this.onBlockSelect = (event) => {
+              const slide = event.target.closest('.bc-tile-hero__slide');
+              if (!slide || !this.contains(slide)) return;
+              this.pause();
+              this.editing = true;
+              this.goTo(Number(slide.dataset.slide));
+            };
+            this.onBlockDeselect = () => {
+              this.editing = false;
+              this.play();
+            };
+            document.addEventListener('shopify:block:select', this.onBlockSelect);
+            document.addEventListener('shopify:block:deselect', this.onBlockDeselect);
+          }
+        }
+
+        disconnectedCallback() {
+          this.pause();
+          clearTimeout(this.cleanup);
+          if (this.observer) this.observer.disconnect();
+          if (this.onBlockSelect) {
+            document.removeEventListener('shopify:block:select', this.onBlockSelect);
+            document.removeEventListener('shopify:block:deselect', this.onBlockDeselect);
+          }
+        }
+
+        play() {
+          this.pause();
+          if (this.count < 2 || this.dataset.autoplay !== 'true' || this.reducedMotion || this.editing || !this.visible) return;
+          this.timer = setInterval(() => this.goTo((this.index + 1) % this.count), Number(this.dataset.interval) || 5000);
+        }
+
+        pause() {
+          clearInterval(this.timer);
+        }
+
+        goTo(next) {
+          if (next === this.index || this.animating || next < 0 || next >= this.count) return;
+          const previous = this.index;
+          this.index = next;
+          this.animating = true;
+
+          this.tiles.forEach((tile) => {
+            const slides = tile.querySelectorAll('.bc-tile-hero__slide');
+            slides[previous].classList.remove('is-active');
+            slides[previous].classList.add('is-leaving');
+            slides[next].classList.add('is-entering');
+          });
+          this.links.forEach((link) => link.classList.toggle('is-active', Number(link.dataset.slide) === next));
+
+          const styles = getComputedStyle(this);
+          const duration = parseFloat(styles.getPropertyValue('--bc-th-duration')) || 0;
+          const stagger = parseFloat(styles.getPropertyValue('--bc-th-stagger')) || 0;
+          const total = this.reducedMotion ? 0 : duration + stagger * (this.tiles.length - 1);
+
+          this.cleanup = setTimeout(() => {
+            this.tiles.forEach((tile) => {
+              const slides = tile.querySelectorAll('.bc-tile-hero__slide');
+              slides[previous].classList.remove('is-leaving');
+              slides[next].classList.remove('is-entering');
+              slides[next].classList.add('is-active');
+            });
+            this.animating = false;
+          }, total + 50);
+        }
+      }
+    );
+  }
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "BC Tile Hero",
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  },
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "desktop_height",
+      "min": 50,
+      "max": 100,
+      "step": 5,
+      "unit": "vh",
+      "label": "Desktop height",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "mobile_height",
+      "min": 40,
+      "max": 100,
+      "step": 5,
+      "unit": "vh",
+      "label": "Mobile height",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Tile gap on desktop",
+      "default": 5
+    },
+    {
+      "type": "range",
+      "id": "gap_mobile",
+      "min": 0,
+      "max": 12,
+      "step": 1,
+      "unit": "px",
+      "label": "Tile gap on mobile",
+      "default": 3
+    },
+    {
+      "type": "color",
+      "id": "gap_color",
+      "label": "Tile gap color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "%",
+      "label": "Image overlay opacity",
+      "default": 0
+    },
+    {
+      "type": "image_picker",
+      "id": "accent_image",
+      "label": "Bottom-left tile image",
+      "info": "Optional. Shows a different image in the bottom-left tile."
+    },
+    {
+      "type": "video",
+      "id": "accent_video",
+      "label": "Bottom-left tile video",
+      "info": "Optional. Plays muted on a loop in the bottom-left tile."
+    },
+    {
+      "type": "header",
+      "content": "Animation"
+    },
+    {
+      "type": "checkbox",
+      "id": "animate_gap",
+      "label": "Draw tile lines in on load",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Auto-rotate images",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "interval",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "unit": "s",
+      "label": "Change image every",
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "transition_duration",
+      "min": 300,
+      "max": 2000,
+      "step": 100,
+      "unit": "ms",
+      "label": "Tile transition duration",
+      "default": 900
+    },
+    {
+      "type": "range",
+      "id": "stagger",
+      "min": 0,
+      "max": 400,
+      "step": 20,
+      "unit": "ms",
+      "label": "Delay between tiles",
+      "default": 120
+    },
+    {
+      "type": "range",
+      "id": "blur",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Motion blur",
+      "default": 14
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "min": 24,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "label": "Heading size",
+      "default": 56
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "select",
+      "id": "content_position",
+      "label": "Content position",
+      "options": [
+        {
+          "value": "top-left",
+          "label": "Top left"
+        },
+        {
+          "value": "middle-left",
+          "label": "Middle left"
+        },
+        {
+          "value": "bottom-left",
+          "label": "Bottom left"
+        },
+        {
+          "value": "middle-center",
+          "label": "Middle center"
+        },
+        {
+          "value": "bottom-center",
+          "label": "Bottom center"
+        },
+        {
+          "value": "bottom-right",
+          "label": "Bottom right"
+        }
+      ],
+      "default": "bottom-left"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "General settings"
+    },
+    {
+      "type": "color_background",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "font_picker",
+      "id": "font",
+      "label": "Font",
+      "default": "inter_n7"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Custom attribute"
+    },
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "Custom class"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Desktop image",
+          "info": "Set the focal point on the image to control how it is cropped."
+        },
+        {
+          "type": "image_picker",
+          "id": "mobile_image",
+          "label": "Mobile image"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "BC Tile Hero",
+      "blocks": [
+        {
+          "type": "slide"
+        },
+        {
+          "type": "slide"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

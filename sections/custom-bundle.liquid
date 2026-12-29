@@ -1,0 +1,948 @@
+<style>
+/* CSS Reset / Base Custom Layout for Section */
+.bundle-container {
+  font-family: 'Outfit', 'Inter', sans-serif;
+  color: #3D2B1F;
+  margin: 40px auto;
+  max-width: 1200px;
+}
+
+.bundle-grid {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 30px;
+  align-items: start;
+}
+
+@media (max-width: 990px) {
+  .bundle-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+/* Products Column */
+.bundle-products-column {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.bundle-product-card {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 24px;
+  background: #ffffff;
+  border: 1px solid #ECECEC;
+  border-radius: 16px;
+  padding: 24px;
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  user-select: none;
+}
+
+.bundle-product-card:hover {
+  border-color: #212164;
+  box-shadow: 0 10px 25px rgba(33, 33, 100, 0.08);
+}
+
+.bundle-product-card.is-selected {
+  border-color: #212164;
+  background-color: rgba(33, 33, 100, 0.02);
+  box-shadow: 0 4px 20px rgba(33, 33, 100, 0.05);
+}
+
+/* Checkbox Toggle Visual */
+.bundle-card-selector {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 24px;
+  height: 24px;
+  border: 2px solid #D9D9D9;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  background-color: #ffffff;
+}
+
+.bundle-product-card.is-selected .bundle-card-selector {
+  border-color: #212164;
+  background-color: #212164;
+}
+
+.bundle-card-selector svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  transform: scale(0.6);
+  transition: all 0.2s ease;
+}
+
+.bundle-product-card.is-selected .bundle-card-selector svg {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Card Image */
+.bundle-product-image {
+  width: 120px;
+  height: 120px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f9f9fb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: start;
+}
+
+.bundle-product-image img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.bundle-product-card:hover .bundle-product-image img {
+  transform: scale(1.04);
+}
+
+/* Card Info */
+.bundle-product-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-right: 30px; /* Space for selector checkmark */
+}
+
+.bundle-product-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  color: #1c1d48;
+  margin: 0 0 6px 0;
+  line-height: 1.3;
+}
+
+.bundle-product-price {
+  font-size: 16px;
+  font-weight: 700;
+  color: #c21d26;
+  margin-bottom: 12px;
+}
+
+/* Swatches Styling */
+.bundle-product-options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.bundle-option-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bundle-option-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #777;
+  font-weight: 600;
+}
+
+.bundle-option-label .selected-val {
+  color: #212164;
+  text-transform: none;
+  font-weight: 700;
+}
+
+.bundle-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.bundle-swatch-label {
+  position: relative;
+  cursor: pointer;
+}
+
+.bundle-swatch-input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.bundle-swatch-btn {
+  display: inline-block;
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid #E2E8F0;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #3D2B1F;
+  transition: all 0.2s ease;
+  text-align: center;
+}
+
+.bundle-swatch-input:checked + .bundle-swatch-btn {
+  border-color: #212164;
+  background-color: #212164;
+  color: #ffffff;
+}
+
+.bundle-swatch-input:focus-visible + .bundle-swatch-btn {
+  box-shadow: 0 0 0 2px rgba(33, 33, 100, 0.2);
+}
+
+/* Sticky Summary Card */
+.bundle-summary-column {
+  position: sticky;
+  top: 20px;
+}
+
+.bundle-summary-card {
+  background: #ffffff;
+  border: 1px solid #ECECEC;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.05);
+  border-radius: 20px;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.bundle-summary-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  color: #1c1d48;
+  margin: 0 0 16px 0;
+  border-bottom: 1px solid #F0F0F0;
+  padding-bottom: 12px;
+}
+
+/* Progress Bar Component */
+.bundle-progress-container {
+  margin-bottom: 20px;
+}
+
+.bundle-progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.bundle-progress-status-text {
+  color: #212164;
+  font-family: 'Outfit', sans-serif;
+}
+
+.bundle-progress-bar-track {
+  width: 100%;
+  height: 8px;
+  background: #EAF0F6;
+  border-radius: 99px;
+  overflow: hidden;
+  position: relative;
+}
+
+.bundle-progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #F59E0B, #10B981);
+  width: 0%;
+  border-radius: 99px;
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Summary Items List */
+.bundle-summary-items {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+  min-height: 50px;
+}
+
+.bundle-summary-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.bundle-summary-item-img {
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #f9f9fb;
+  border: 1px solid #E2E8F0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.bundle-summary-item-img img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.bundle-summary-item-details {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  overflow: hidden;
+}
+
+.bundle-summary-item-title {
+  font-weight: 500;
+  color: #1c1d48;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bundle-summary-item-variant {
+  font-size: 11px;
+  color: #777;
+}
+
+.bundle-summary-item-price {
+  font-weight: 600;
+  color: #3D2B1F;
+  flex-shrink: 0;
+}
+
+.bundle-summary-empty {
+  font-size: 14px;
+  color: #888;
+  text-align: center;
+  padding: 15px 0;
+}
+
+/* Total Price section */
+.bundle-price-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 18px;
+  font-weight: 700;
+  color: #1c1d48;
+  border-top: 1px solid #F0F0F0;
+  padding-top: 16px;
+  margin-bottom: 20px;
+}
+
+.bundle-total-amount {
+  color: #c21d26;
+  font-size: 22px;
+}
+
+/* CTA & Spinner Styles */
+.bundle-add-button {
+  width: 100%;
+  background-color: #212164;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  padding: 15px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.bundle-add-button:hover:not(:disabled) {
+  background-color: #151540;
+}
+
+.bundle-add-button:disabled {
+  background-color: #BAC2CB;
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+
+.bundle-add-button .spinner {
+  width: 20px;
+  height: 20px;
+  animation: rotate-spinner 2s linear infinite;
+  display: block;
+}
+
+.bundle-add-button .spinner .path {
+  stroke: #ffffff;
+  stroke-linecap: round;
+  animation: dash-spinner 1.5s ease-in-out infinite;
+}
+
+@keyframes rotate-spinner {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes dash-spinner {
+  0% {
+    stroke-dasharray: 1, 150;
+    stroke-dashoffset: 0;
+  }
+  50% {
+    stroke-dasharray: 90, 150;
+    stroke-dashoffset: -35;
+  }
+  100% {
+    stroke-dasharray: 90, 150;
+    stroke-dashoffset: -124;
+  }
+}
+
+.bundle-message {
+  margin-top: 12px;
+  font-size: 13px;
+  text-align: center;
+  font-weight: 500;
+}
+
+.bundle-message.error {
+  color: #c21d26;
+}
+
+.bundle-message.success {
+  color: #10B981;
+}
+
+.hidden {
+  display: none !important;
+}
+</style>
+
+
+{%- assign main_product = section.settings.product -%}
+{%- assign main_variant_id = main_product.selected_or_first_available_variant.id -%}
+{%- assign bundle_products = main_product.metafields.custom.custom_bundle.value -%}
+{%- assign min_variant = bundle_products.min_variant.value | default: bundle_products.min_variant | default: 3 -%}
+
+<div class="page-width section-{{ section.id }}-padding" id="{{ section.id }}">
+  {% if section.settings.heading != blank %}
+    <h1 class="main-page-title page-title h0{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}" style="text-align: center; margin-bottom: 30px;">
+      {{ section.settings.heading }}
+    </h1>
+  {% endif %}
+
+  <div class="bundle-container" data-min-variant="{{ min_variant }}">
+    {% if bundle_products and bundle_products.select_product.value.size > 0 %}
+      <div class="bundle-grid">
+        
+        <!-- Left: Products List -->
+        <div class="bundle-products-column">
+          {% for product in bundle_products.select_product.value %}
+            <div class="bundle-product-card is-selected" 
+                 data-product-id="{{ product.id }}"
+                 data-variant-id="{{ product.selected_or_first_available_variant.id }}"
+                 data-variant-title="{{ product.selected_or_first_available_variant.title }}"
+                 data-variant-price="{{ product.selected_or_first_available_variant.price }}"
+                 data-variant-available="{% if product.selected_or_first_available_variant.available %}true{% else %}false{% endif %}">
+              
+              {% unless product.has_only_default_variant %}
+                <script type="application/json" class="product-variants-json">
+                  {{ product.variants | json }}
+                </script>
+              {% endunless %}
+
+              <!-- Selection Checkbox Visual -->
+              <div class="bundle-card-selector">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </div>
+
+              <!-- Product Image -->
+              <div class="bundle-product-image">
+                {% if product.featured_image %}
+                  <img 
+                    src="{{ product.featured_image | image_url: width: 300 }}" 
+                    alt="{{ product.featured_image.alt | escape }}"
+                    width="120" 
+                    height="120" 
+                    loading="lazy"
+                  >
+                {% else %}
+                  {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                {% endif %}
+              </div>
+
+              <!-- Product Info -->
+              <div class="bundle-product-info">
+                <div>
+                  <h3 class="bundle-product-title">{{ product.title }}</h3>
+                  <div class="bundle-product-price">
+                    {{ product.selected_or_first_available_variant.price | money }}
+                  </div>
+                </div>
+
+                {% unless product.has_only_default_variant %}
+                  <div class="bundle-product-options">
+                    {% for option in product.options_with_values %}
+                      <div class="bundle-option-group" data-option-index="{{ forloop.index0 }}">
+                        <span class="bundle-option-label">{{ option.name }}: <span class="selected-val">{{ option.selected_value }}</span></span>
+                        <div class="bundle-swatches">
+                          {% for value in option.values %}
+                            <label class="bundle-swatch-label">
+                              <input 
+                                type="radio" 
+                                value="{{ value | escape }}" 
+                                name="option-{{ product.id }}-{{ forloop.parentloop.index0 }}"
+                                {% if forloop.first %}checked{% endif %}
+                                class="bundle-swatch-input"
+                              >
+                              <span class="bundle-swatch-btn">{{ value }}</span>
+                            </label>
+                          {% endfor %}
+                        </div>
+                      </div>
+                    {% endfor %}
+                  </div>
+                {% endunless %}
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+
+        <!-- Right: Floating/Sticky Summary Card -->
+        <div class="bundle-summary-column">
+          <div class="bundle-summary-card">
+            <h3 class="bundle-summary-title">Bundle Summary</h3>
+            
+            <!-- Progress Bar -->
+            <div class="bundle-progress-container">
+              <div class="bundle-progress-header">
+                <span class="bundle-progress-status-text">0 of {{ min_variant }} selected</span>
+              </div>
+              <div class="bundle-progress-bar-track">
+                <div class="bundle-progress-bar-fill"></div>
+              </div>
+            </div>
+
+            <!-- List of selected products -->
+            <div class="bundle-summary-items" id="bundle-summary-list">
+              <!-- Dynamically populated via JS -->
+            </div>
+            
+            <!-- Total Price Display -->
+            <div class="bundle-price-total">
+              <span>Total Price:</span>
+              <span class="bundle-total-amount" id="bundle-total-price">-</span>
+            </div>
+
+            <!-- CTA Add to Cart Button -->
+            <button type="button" 
+                    class="bundle-add-button" 
+                    id="bundle-add-to-cart-btn" 
+                    data-variant-id="{{ main_variant_id }}"
+                    disabled>
+              <span>Add Bundle to Cart</span>
+              <div class="loading-overlay__spinner hidden">
+                <svg aria-hidden="true" focusable="false" class="spinner" viewBox="0 0 66 66" xmlns="http://www.w3.org/2000/svg">
+                  <circle class="path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle>
+                </svg>
+              </div>
+            </button>
+            
+            <div class="bundle-message" id="bundle-cart-message"></div>
+          </div>
+        </div>
+        
+      </div>
+    {% else %}
+      <div class="bundle-empty">
+        <p>No products assigned to this bundle metafield. Please assign products to the metafield `custom.custom_bundle` of the selected product.</p>
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const container = document.getElementById("{{ section.id }}");
+  if (!container) return;
+  const drawer = document.querySelector('cart-drawer');
+
+  const moneyFormat = '{{ shop.money_format }}';
+
+  // Format currency helper
+  function formatMoney(cents) {
+    if (typeof cents === 'string') cents = cents.replace('.', '');
+    let value = '';
+    const placeholderRegex = /\{\{\s*(\w+)\s*\}\}/;
+    const formatString = moneyFormat || "${{amount}}";
+
+    function defaultTo(v, defaultValue) {
+      return (v === undefined || v === null) ? defaultValue : v;
+    }
+
+    function formatWithDelimiters(number, precision, thousands, decimal) {
+      precision = defaultTo(precision, 2);
+      thousands = defaultTo(thousands, ',');
+      decimal   = defaultTo(decimal, '.');
+
+      if (isNaN(number) || number == null) { return 0; }
+
+      number = (number/100.0).toFixed(precision);
+
+      const parts   = number.split('.'),
+            dollars = parts[0].replace(/(\d)(?=(\d\d\d)+(?!\d))/g, '$1' + thousands),
+            cents   = parts[1] ? (decimal + parts[1]) : '';
+
+      return dollars + cents;
+    }
+
+    const match = formatString.match(placeholderRegex);
+    if (!match) return (cents / 100).toFixed(2);
+
+    switch(match[1]) {
+      case 'amount':
+        value = formatWithDelimiters(cents, 2);
+        break;
+      case 'amount_no_decimals':
+        value = formatWithDelimiters(cents, 0);
+        break;
+      case 'amount_with_comma_separator':
+        value = formatWithDelimiters(cents, 2, '.', ',');
+        break;
+      case 'amount_no_decimals_with_comma_separator':
+        value = formatWithDelimiters(cents, 0, '.', ',');
+        break;
+      default:
+        value = formatWithDelimiters(cents, 2);
+    }
+
+    return formatString.replace(placeholderRegex, value);
+  }
+
+  // Update resolved variant ID for a product card based on selected option swatches
+  function updateCardVariant(card) {
+    const jsonElement = card.querySelector(".product-variants-json");
+    if (!jsonElement) return; // single variant product
+
+    try {
+      const variants = JSON.parse(jsonElement.textContent);
+      const selectedOptions = [];
+      const swatchGroups = card.querySelectorAll(".bundle-option-group");
+      
+      swatchGroups.forEach(group => {
+        const checked = group.querySelector(".bundle-swatch-input:checked");
+        if (checked) {
+          selectedOptions.push(checked.value);
+          const selectedValLabel = group.querySelector(".selected-val");
+          if (selectedValLabel) {
+            selectedValLabel.textContent = checked.value;
+          }
+        }
+      });
+
+      const matchedVariant = variants.find(variant => {
+        if (variant.options) {
+          return variant.options.every((opt, idx) => opt === selectedOptions[idx]);
+        } else {
+          return (variant.option1 === null || variant.option1 === selectedOptions[0]) &&
+                 (variant.option2 === null || variant.option2 === selectedOptions[1]) &&
+                 (variant.option3 === null || variant.option3 === selectedOptions[2]);
+        }
+      });
+
+      if (matchedVariant) {
+        card.dataset.variantId = matchedVariant.id;
+        card.dataset.variantTitle = matchedVariant.title;
+        card.dataset.variantPrice = matchedVariant.price;
+        card.dataset.variantAvailable = matchedVariant.available ? "true" : "false";
+
+        // Update card price UI
+        const priceDisplay = card.querySelector(".bundle-product-price");
+        if (priceDisplay) {
+          priceDisplay.textContent = formatMoney(matchedVariant.price);
+        }
+
+        // Swap image if variant has a unique featured image
+        if (matchedVariant.featured_image && matchedVariant.featured_image.src) {
+          const img = card.querySelector(".bundle-product-image img");
+          if (img) {
+            img.src = matchedVariant.featured_image.src;
+          }
+        }
+      } else {
+        card.dataset.variantId = "";
+        card.dataset.variantTitle = "";
+        card.dataset.variantPrice = "0";
+        card.dataset.variantAvailable = "false";
+      }
+    } catch (e) {
+      console.error("Error parsing variants JSON:", e);
+    }
+  }
+
+  // Update total calculation, progress bar, side summary panel list, and button disabled state
+  function updateSummary() {
+    const cards = container.querySelectorAll(".bundle-product-card");
+    const selectedCards = container.querySelectorAll(".bundle-product-card.is-selected");
+    const bundleContainer = container.querySelector(".bundle-container");
+    const minVariant = parseInt(bundleContainer.dataset.minVariant) || 1;
+    const count = selectedCards.length;
+
+    // Progress Bar Updates
+    const progressPercent = Math.min((count / minVariant) * 100, 100);
+    const fillBar = container.querySelector(".bundle-progress-bar-fill");
+    if (fillBar) {
+      fillBar.style.width = `${progressPercent}%`;
+    }
+
+    const statusText = container.querySelector(".bundle-progress-status-text");
+    if (statusText) {
+      if (count < minVariant) {
+        statusText.textContent = `${count} of ${minVariant} selected (Add ${minVariant - count} more)`;
+      } else {
+        statusText.textContent = `Bundle complete! (${count} selected)`;
+      }
+    }
+
+    // Dynamic Summary List
+    const summaryList = container.querySelector("#bundle-summary-list");
+    if (summaryList) {
+      summaryList.innerHTML = "";
+      if (count === 0) {
+        summaryList.innerHTML = `<div class="bundle-summary-empty">No products selected</div>`;
+      } else {
+        selectedCards.forEach(card => {
+          const title = card.querySelector(".bundle-product-title").textContent;
+          const variantTitle = card.dataset.variantTitle || "";
+          const price = parseInt(card.dataset.variantPrice) || 0;
+          const img = card.querySelector(".bundle-product-image img");
+          const imgSrc = img ? img.src : "";
+
+          const itemHtml = `
+            <div class="bundle-summary-item">
+              <div class="bundle-summary-item-img">
+                ${imgSrc ? `<img src="${imgSrc}" alt="${title}">` : `<div style="width:100%;height:100%;background:#eee;"></div>`}
+              </div>
+              <div class="bundle-summary-item-details">
+                <span class="bundle-summary-item-title">${title}</span>
+                ${variantTitle && variantTitle !== "Default Title" ? `<span class="bundle-summary-item-variant">${variantTitle}</span>` : ""}
+              </div>
+              <span class="bundle-summary-item-price">${formatMoney(price)}</span>
+            </div>
+          `;
+          summaryList.insertAdjacentHTML("beforeend", itemHtml);
+        });
+      }
+    }
+
+    // Dynamic Total Amount
+    const totalDisplay = container.querySelector("#bundle-total-price");
+    if (totalDisplay) {
+      let totalCents = 0;
+      selectedCards.forEach(card => {
+        totalCents += parseInt(card.dataset.variantPrice) || 0;
+      });
+      totalDisplay.textContent = formatMoney(totalCents);
+    }
+
+    // Enable/Disable CTA
+    const addToCartBtn = container.querySelector("#bundle-add-to-cart-btn");
+    if (addToCartBtn) {
+      addToCartBtn.disabled = (count < minVariant);
+    }
+  }
+
+  function showCartMessage(text, type) {
+    const msgEl = container.querySelector("#bundle-cart-message");
+    if (!msgEl) return;
+    msgEl.className = "bundle-message";
+    if (type) msgEl.classList.add(type);
+    msgEl.textContent = text;
+  }
+
+  // Setup product cards interactive handlers
+  const cards = container.querySelectorAll(".bundle-product-card");
+  cards.forEach(card => {
+    // 1. Swatch selection updates variant
+    const swatches = card.querySelectorAll(".bundle-swatch-input");
+    swatches.forEach(input => {
+      input.addEventListener("change", () => {
+        updateCardVariant(card);
+        updateSummary();
+      });
+    });
+
+    // 2. Click on card toggles selected state (unless clicking inside option selector)
+    card.addEventListener("click", (e) => {
+      if (e.target.closest(".bundle-product-options") || e.target.closest(".bundle-swatches")) {
+        return;
+      }
+      card.classList.toggle("is-selected");
+      updateSummary();
+    });
+
+    // Run initial variant check on load
+    updateCardVariant(card);
+  });
+
+  // Calculate initial count/total
+  updateSummary();
+
+  // Add to cart AJAX
+  const addToCartBtn = container.querySelector("#bundle-add-to-cart-btn");
+  if (addToCartBtn) {
+    addToCartBtn.addEventListener("click", () => {
+      const selectedCards = container.querySelectorAll(".bundle-product-card.is-selected");
+      const properties = {};
+
+      selectedCards.forEach((card, index) => {
+        const variantId = card.dataset.variantId;
+        if (variantId) {
+          properties[`_bundle_variant_${index + 1}`] = String(variantId);
+        }
+      });
+
+      const mainVariantId = addToCartBtn.dataset.variantId;
+      if (!mainVariantId) {
+        showCartMessage("Please select the main product variant first.", "error");
+        return;
+      }
+
+      let formData = {
+        items: [
+          {
+            id: Number(mainVariantId),
+            quantity: 1,
+            properties: properties
+          }
+        ]
+      };
+
+      // Show loader
+      const spinner = addToCartBtn.querySelector(".loading-overlay__spinner");
+      if (spinner) spinner.classList.remove("hidden");
+      addToCartBtn.disabled = true;
+      showCartMessage("", "");
+
+      const routeRoot = window.Shopify?.routes?.root || '/';
+      fetch(routeRoot + 'cart/add.js', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(formData)
+      })
+      .then(response => {
+        if (!response.ok) {
+          return response.json().then(err => { throw err; });
+        }
+        return response.json();
+      })
+      .then(data => {
+        if (spinner) spinner.classList.add("hidden");
+        addToCartBtn.disabled = false;
+        showCartMessage("Bundle added to cart!", "success");
+
+        refreshDrawer(); 
+        if (drawer && data.item_count !== 0 && drawer.classList.contains("is-empty")){
+          drawer.classList.remove("is-empty");
+        }
+
+      })
+      .catch((error) => {
+        console.error('Error:', error);
+        if (spinner) spinner.classList.add("hidden");
+        addToCartBtn.disabled = false;
+        const msg = error.description || error.message || "Failed to add bundle. Please try again.";
+        showCartMessage(msg, "error");
+      });
+    });
+  }
+
+
+  async function refreshDrawer() {
+    if (drawer && typeof drawer.renderContents === 'function') {
+      try {
+        const sectionsResponse = await fetch('/?sections=cart-drawer,cart-icon-bubble');
+        if (!sectionsResponse.ok) throw new Error("Failed to fetch cart sections");
+        const sectionsJSON = await sectionsResponse.json();
+        drawer.renderContents({
+          sections: sectionsJSON,
+        }, "true");
+      } catch (error) {
+        console.error("Error refreshing drawer:", error);
+      }
+    }
+  }
+
+
+});
+</script>
+
+{% schema %}
+{
+  "name": "t:sections.main-page.name",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Select Product"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 36
+    }
+  ]
+}
+{% endschema %}

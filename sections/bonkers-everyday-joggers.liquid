@@ -1,0 +1,2220 @@
+{% comment %}
+  Bonkers Corner - Black Everyday Joggers Landing & Product Section
+  Pixel-to-pixel faithful recreation of Figma desktop & mobile designs.
+{% endcomment %}
+
+<section id="bonkers-pdp-{{ section.id }}" class="bonkers-pdp-section" data-section-id="{{ section.id }}">
+  <!-- 1. TOP ANNOUNCEMENT TICKER -->
+  {% if section.settings.show_ticker %}
+    <div class="bonkers-ticker-wrapper">
+      <div class="bonkers-ticker-track">
+        <div class="bonkers-ticker-content">
+          <span>{{ section.settings.ticker_text_1 | default: '500,000+ GUYS ACROSS INDIA' }}</span>
+          <span class="ticker-dot">•</span>
+          <span>{{ section.settings.ticker_text_2 | default: 'PAY ON DELIVERY' }}</span>
+          <span class="ticker-dot">•</span>
+          <span>{{ section.settings.ticker_text_3 | default: '5% OFF PREPAID ORDERS' }}</span>
+          <span class="ticker-dot">•</span>
+          <span>{{ section.settings.ticker_text_4 | default: 'DELIVERED IN 4 TO 7 WORKING DAYS' }}</span>
+          <span class="ticker-dot">•</span>
+          <span>{{ section.settings.ticker_text_5 | default: 'FREE EXCHANGE WITHIN 15 DAYS' }}</span>
+          <span class="ticker-dot">•</span>
+          <span>{{ section.settings.ticker_text_6 | default: '90-DAY STITCH & FABRIC COVER' }}</span>
+          <span class="ticker-dot">•</span>
+        </div>
+        <div class="bonkers-ticker-content" aria-hidden="true">
+          <span>{{ section.settings.ticker_text_1 | default: '500,000+ GUYS ACROSS INDIA' }}</span>
+          <span class="ticker-dot">•</span>
+          <span>{{ section.settings.ticker_text_2 | default: 'PAY ON DELIVERY' }}</span>
+          <span class="ticker-dot">•</span>
+          <span>{{ section.settings.ticker_text_3 | default: '5% OFF PREPAID ORDERS' }}</span>
+          <span class="ticker-dot">•</span>
+          <span>{{ section.settings.ticker_text_4 | default: 'DELIVERED IN 4 TO 7 WORKING DAYS' }}</span>
+          <span class="ticker-dot">•</span>
+          <span>{{ section.settings.ticker_text_5 | default: 'FREE EXCHANGE WITHIN 15 DAYS' }}</span>
+          <span class="ticker-dot">•</span>
+          <span>{{ section.settings.ticker_text_6 | default: '90-DAY STITCH & FABRIC COVER' }}</span>
+          <span class="ticker-dot">•</span>
+        </div>
+      </div>
+    </div>
+  {% endif %}
+
+  <!-- 2. MAIN HERO PRODUCT DETAIL SECTION -->
+  <div class="bonkers-container bonkers-hero-container">
+    <div class="bonkers-hero-grid">
+      <!-- Left Column: Product Gallery -->
+      <div class="bonkers-gallery-col">
+        <!-- Desktop Gallery Thumbnails + Main View -->
+        <div class="bonkers-desktop-gallery">
+          <div class="bonkers-thumbs-list" id="bonkers-thumbs-{{ section.id }}">
+            <button type="button" class="bonkers-thumb-btn is-active" data-index="0" aria-label="Thumbnail 1">
+              <img src="https://images.unsplash.com/photo-1552902865-b72c031ac5ea?q=80&w=800&auto=format&fit=crop" alt="Black Everyday Joggers - Full front view" loading="eager" width="70" height="90">
+            </button>
+            <button type="button" class="bonkers-thumb-btn" data-index="1" aria-label="Thumbnail 2">
+              <img src="https://images.unsplash.com/photo-1506630448388-4e683c67ddb0?q=80&w=800&auto=format&fit=crop" alt="Black Everyday Joggers - Waist detail" loading="lazy" width="70" height="90">
+            </button>
+            <button type="button" class="bonkers-thumb-btn" data-index="2" aria-label="Thumbnail 3">
+              <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=800&auto=format&fit=crop" alt="Black Everyday Joggers - Side profile" loading="lazy" width="70" height="90">
+            </button>
+            <button type="button" class="bonkers-thumb-btn" data-index="3" aria-label="Thumbnail 4">
+              <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?q=80&w=800&auto=format&fit=crop" alt="Black Everyday Joggers - Fabric texture" loading="lazy" width="70" height="90">
+            </button>
+            <button type="button" class="bonkers-thumb-btn" data-index="4" aria-label="Thumbnail 5">
+              <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=800&auto=format&fit=crop" alt="Black Everyday Joggers - Lifestyle styling" loading="lazy" width="70" height="90">
+            </button>
+          </div>
+          <div class="bonkers-main-photo-wrapper">
+            <img id="bonkers-main-img-{{ section.id }}" class="bonkers-main-photo" src="https://images.unsplash.com/photo-1552902865-b72c031ac5ea?q=80&w=1200&auto=format&fit=crop" alt="{{ section.settings.product_title | default: 'Black Everyday Joggers' }}" width="600" height="800">
+            <button type="button" class="bonkers-wishlist-float" aria-label="Add to wishlist">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile Swipeable Carousel -->
+        <div class="bonkers-mobile-carousel" id="bonkers-mobile-carousel-{{ section.id }}">
+          <div class="bonkers-mobile-slides">
+            <div class="bonkers-mobile-slide is-active">
+              <img src="https://images.unsplash.com/photo-1552902865-b72c031ac5ea?q=80&w=1000&auto=format&fit=crop" alt="Everyday Joggers" width="390" height="520">
+            </div>
+            <div class="bonkers-mobile-slide">
+              <img src="https://images.unsplash.com/photo-1506630448388-4e683c67ddb0?q=80&w=1000&auto=format&fit=crop" alt="Waistband detail" width="390" height="520">
+            </div>
+            <div class="bonkers-mobile-slide">
+              <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1000&auto=format&fit=crop" alt="Side profile" width="390" height="520">
+            </div>
+          </div>
+          <div class="bonkers-carousel-counter">
+            <span id="bonkers-slide-current-{{ section.id }}">1</span> / <span id="bonkers-slide-total-{{ section.id }}">3</span>
+          </div>
+          <button type="button" class="bonkers-wishlist-float" aria-label="Add to wishlist">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Column: Product Purchase Form & Actions -->
+      <div class="bonkers-details-col">
+        <div class="bonkers-product-info-card">
+          <!-- Title & Wishlist -->
+          <div class="bonkers-title-row">
+            <h1 class="bonkers-product-title">{{ section.settings.product_title | default: 'BLACK EVERYDAY JOGGERS' }}</h1>
+          </div>
+
+          <!-- Price Row -->
+          <div class="bonkers-price-row">
+            <span class="bonkers-compare-price">{{ section.settings.compare_price | default: 'Rs.1,499.00' }}</span>
+            <span class="bonkers-sale-price">{{ section.settings.sale_price | default: 'Rs.1,399.00' }}</span>
+            <span class="bonkers-save-badge">{{ section.settings.save_text | default: 'SAVE 7%' }}</span>
+          </div>
+          <div class="bonkers-shipping-note">
+            <span>Shipping</span> calculated at checkout.
+          </div>
+
+          <!-- 90-Day Guarantee Callout Badge -->
+          <div class="bonkers-guarantee-badge-box">
+            <div class="guarantee-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            </div>
+            <div class="guarantee-text">
+              <strong>90-DAY GUARANTEE</strong>
+              <span>Stitch & fabric defects? We cover it</span>
+            </div>
+          </div>
+
+          <!-- Review Stars & Count -->
+          <div class="bonkers-reviews-rating-bar">
+            <div class="bonkers-stars" aria-label="5 out of 5 stars">
+              ★★★★★
+            </div>
+            <span class="bonkers-reviews-count">(473 reviews)</span>
+          </div>
+
+          <!-- Size Selector Header & Link -->
+          <div class="bonkers-size-header-row">
+            <span class="bonkers-selector-label">SIZE: <strong id="bonkers-selected-size-label">XS</strong></span>
+            <a href="#bonkers-size-guide-section" class="bonkers-sizing-guide-link" id="bonkers-size-guide-trigger">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.3 15.3l-6.6-6.6a2 2 0 0 0-2.8 0L2.7 17.9a2 2 0 0 0 0 2.8l.6.6a2 2 0 0 0 2.8 0l9.2-9.2"></path><path d="M14.5 9.5l1.4 1.4"></path><path d="M11.5 12.5l1.4 1.4"></path><path d="M8.5 15.5l1.4 1.4"></path></svg>
+              Sizing guide
+            </a>
+          </div>
+
+          <!-- Measurement Preview Box (Changes with size) -->
+          <div class="bonkers-measurement-pill" id="bonkers-measure-preview">
+            <span class="pill-icon">👖</span>
+            <span id="bonkers-measure-text">WAIST 28 - 30 INCHES | LENGTH 40 INCHES</span>
+          </div>
+
+          <!-- Size Options Buttons -->
+          <div class="bonkers-size-grid" role="radiogroup" aria-label="Select Size">
+            <button type="button" class="bonkers-size-btn is-active" data-size="XS" data-waist="28 - 30 INCHES" data-length="40 INCHES" aria-checked="true" role="radio">XS</button>
+            <button type="button" class="bonkers-size-btn" data-size="S" data-waist="30 - 32 INCHES" data-length="40.5 INCHES" aria-checked="false" role="radio">S</button>
+            <button type="button" class="bonkers-size-btn" data-size="M" data-waist="32 - 34 INCHES" data-length="41 INCHES" aria-checked="false" role="radio">M</button>
+            <button type="button" class="bonkers-size-btn" data-size="L" data-waist="34 - 36 INCHES" data-length="41.5 INCHES" aria-checked="false" role="radio">L</button>
+            <button type="button" class="bonkers-size-btn" data-size="XL" data-waist="36 - 38 INCHES" data-length="42 INCHES" aria-checked="false" role="radio">XL</button>
+            <button type="button" class="bonkers-size-btn" data-size="XXL" data-waist="38 - 40 INCHES" data-length="42.5 INCHES" aria-checked="false" role="radio">XXL</button>
+          </div>
+
+          <!-- Color Swatches Grid -->
+          <div class="bonkers-color-header-row">
+            <span class="bonkers-selector-label">COLOR : <strong id="bonkers-selected-color-label">BLACK</strong></span>
+          </div>
+          <div class="bonkers-color-swatch-grid" role="radiogroup" aria-label="Select Color">
+            <button type="button" class="bonkers-swatch-item" data-color="TEAL" title="Teal" style="--swatch-hex: #2B5968;">
+              <span class="swatch-color-circle"></span>
+            </button>
+            <button type="button" class="bonkers-swatch-item" data-color="FOREST GREEN" title="Forest Green" style="--swatch-hex: #1E3F20;">
+              <span class="swatch-color-circle"></span>
+            </button>
+            <button type="button" class="bonkers-swatch-item" data-color="KHAKI" title="Khaki" style="--swatch-hex: #D2C7B8;">
+              <span class="swatch-color-circle"></span>
+            </button>
+            <button type="button" class="bonkers-swatch-item" data-color="NAVY BLUE" title="Navy Blue" style="--swatch-hex: #1C274C;">
+              <span class="swatch-color-circle"></span>
+            </button>
+            <button type="button" class="bonkers-swatch-item" data-color="MIDNIGHT BLUE" title="Midnight Blue" style="--swatch-hex: #121A2F;">
+              <span class="swatch-color-circle"></span>
+            </button>
+            <button type="button" class="bonkers-swatch-item" data-color="PALE YELLOW" title="Pale Yellow" style="--swatch-hex: #F3EAB4;">
+              <span class="swatch-color-circle"></span>
+            </button>
+            <button type="button" class="bonkers-swatch-item" data-color="CHARCOAL" title="Charcoal" style="--swatch-hex: #424649;">
+              <span class="swatch-color-circle"></span>
+            </button>
+            <button type="button" class="bonkers-swatch-item" data-color="SKY BLUE" title="Sky Blue" style="--swatch-hex: #8BB8C9;">
+              <span class="swatch-color-circle"></span>
+            </button>
+            <button type="button" class="bonkers-swatch-item" data-color="LIGHT GREY" title="Light Grey" style="--swatch-hex: #CBD5E1;">
+              <span class="swatch-color-circle"></span>
+            </button>
+            <button type="button" class="bonkers-swatch-item is-active" data-color="BLACK" title="Black" style="--swatch-hex: #111111;">
+              <span class="swatch-color-circle"></span>
+            </button>
+          </div>
+
+          <!-- Quantity Counter & Add To Cart CTA -->
+          <div class="bonkers-cart-cta-row">
+            <div class="bonkers-quantity-selector" aria-label="Quantity Selector">
+              <button type="button" class="qty-btn minus" id="bonkers-qty-minus-{{ section.id }}" aria-label="Decrease quantity">−</button>
+              <input type="number" id="bonkers-qty-input-{{ section.id }}" class="qty-input" value="1" min="1" max="10" readonly aria-label="Quantity">
+              <button type="button" class="qty-btn plus" id="bonkers-qty-plus-{{ section.id }}" aria-label="Increase quantity">+</button>
+            </div>
+            <button type="button" class="bonkers-add-to-cart-btn" id="bonkers-add-cart-btn-{{ section.id }}">
+              <span>ADD TO CART</span>
+            </button>
+          </div>
+
+          <!-- Special Offers Box -->
+          <div class="bonkers-special-offers-box">
+            <div class="offers-header-tag">
+              <span class="tag-title">Special Offers</span>
+              <span class="tag-badge">Prepaid Discounts</span>
+            </div>
+            <div class="offers-banner-content">
+              <div class="discount-badge-icon">%</div>
+              <div class="discount-text-wrap">
+                <div class="discount-title">Get ₹70 Off on UPI</div>
+                <div class="discount-sub">5+ Discounts Available</div>
+              </div>
+            </div>
+            <div class="offers-slider-dots">
+              <span class="dot-bar is-active"></span>
+              <span class="dot-bar"></span>
+              <span class="dot-bar"></span>
+            </div>
+          </div>
+
+          <!-- Trust Badges (3 Column Grid) -->
+          <div class="bonkers-trust-badges-grid">
+            <div class="trust-badge-item">
+              <div class="trust-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+              </div>
+              <span class="trust-title">340 GSM</span>
+              <span class="trust-subtitle">heavyweight fabric</span>
+            </div>
+            <div class="trust-badge-item">
+              <div class="trust-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="6" width="20" height="12" rx="2"></rect><circle cx="12" cy="12" r="3"></circle><line x1="6" y1="12" x2="6.01" y2="12"></line><line x1="18" y1="12" x2="18.01" y2="12"></line></svg>
+              </div>
+              <span class="trust-title">Cash on delivery</span>
+              <span class="trust-subtitle">available</span>
+            </div>
+            <div class="trust-badge-item">
+              <div class="trust-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 1l4 4-4 4"></path><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><path d="M7 23l-4-4 4-4"></path><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
+              </div>
+              <span class="trust-title">15-day returns</span>
+              <span class="trust-subtitle">& exchanges</span>
+            </div>
+          </div>
+
+          <!-- Product Details Accordions -->
+          <div class="bonkers-accordion-group">
+            <details class="bonkers-details-item">
+              <summary class="bonkers-details-summary">
+                <span>Description</span>
+                <span class="bonkers-details-plus">+</span>
+              </summary>
+              <div class="bonkers-details-content">
+                <p>Engineered for all-day comfort and street-ready structure. The Black Everyday Joggers are made from premium 340 GSM ultra-dense loopback cotton fleece that drapes naturally without bagging at the knees. Finished with custom metallic drawstring aglets, deep side zip-guard pockets, and a clean ribbed cuff.</p>
+              </div>
+            </details>
+
+            <details class="bonkers-details-item">
+              <summary class="bonkers-details-summary">
+                <span>Fabric & care</span>
+                <span class="bonkers-details-plus">+</span>
+              </summary>
+              <div class="bonkers-details-content">
+                <p>100% Combed Heavyweight French Terry Cotton (340 GSM). Pre-shrunk to prevent shrinkage after wash. Machine wash cold inside out with similar dark colors. Tumble dry on low or flat air-dry. Do not bleach or iron directly over puff logos.</p>
+              </div>
+            </details>
+
+            <details class="bonkers-details-item">
+              <summary class="bonkers-details-summary">
+                <span>Shipping, returns & exchanges</span>
+                <span class="bonkers-details-plus">+</span>
+              </summary>
+              <div class="bonkers-details-content">
+                <p>Fast dispatch within 24 hours. Free doorstep exchanges within 15 days if the size isn't 100% spot-on. Cash on delivery available across all major PIN codes in India. Delivered in tamper-evident sustainable packaging.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. FEATURE HIGHLIGHTS: "What Changes When You Put These On" -->
+  <div class="bonkers-section-pad bonkers-features-section">
+    <div class="bonkers-container">
+      <div class="bonkers-section-header">
+        <h2 class="bonkers-section-title">
+          What Changes When <br>
+          <span class="font-italic-accent">You Put These On</span>
+        </h2>
+        <p class="bonkers-section-subtitle">Three things you notice the first time.</p>
+      </div>
+
+      <div class="bonkers-feature-cards-grid">
+        <!-- Card 1 -->
+        <div class="bonkers-feature-card">
+          <div class="feature-card-media">
+            <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?q=80&w=800&auto=format&fit=crop" alt="340 GSM fabric weight detail" loading="lazy" width="400" height="400">
+            <div class="feature-watermark">BONKERS</div>
+          </div>
+          <div class="feature-card-body">
+            <h3 class="feature-card-heading"><em>Looks put together, zero effort.</em></h3>
+            <p class="feature-card-text">340 GSM fabric has real weight, so it falls straight and hangs clean instead of clinging.</p>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bonkers-feature-card">
+          <div class="feature-card-media">
+            <img src="https://images.unsplash.com/photo-1506630448388-4e683c67ddb0?q=80&w=800&auto=format&fit=crop" alt="Elastic waistband and drawstring" loading="lazy" width="400" height="400">
+          </div>
+          <div class="feature-card-body">
+            <h3 class="feature-card-heading"><em>Waist stays put.</em></h3>
+            <p class="feature-card-text">No tugging, no rolling. Tie the drawstring once and forget it.</p>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bonkers-feature-card">
+          <div class="feature-card-media">
+            <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=800&auto=format&fit=crop" alt="Styling versatility" loading="lazy" width="400" height="400">
+          </div>
+          <div class="feature-card-body">
+            <h3 class="feature-card-heading"><em>Outfit sorted in 30 seconds.</em></h3>
+            <p class="feature-card-text">Black goes with oversized tees, hoodies and whatever sneakers you grab first.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. VALUE PROPOSITION: "Looks Expensive. Costs Rs.1,399." -->
+  <div class="bonkers-section-pad bonkers-value-prop-section">
+    <div class="bonkers-container">
+      <div class="bonkers-value-prop-card">
+        <div class="value-prop-image-wrap">
+          <img src="https://images.unsplash.com/photo-1552902865-b72c031ac5ea?q=80&w=1000&auto=format&fit=crop" alt="Everyday Joggers Model" loading="lazy" width="500" height="650">
+        </div>
+        <div class="value-prop-content-wrap">
+          <h2 class="value-prop-title">
+            Looks Expensive. <br>
+            <span class="font-italic-accent">Costs Rs.1,399.</span>
+          </h2>
+          <p class="value-prop-body">
+            No big-label markup here. We're a bootstrapped brand, so your Rs.1,399 goes into heavyweight fabric and a fit that works, not a logo tax.
+          </p>
+          <button type="button" class="bonkers-btn-solid bonkers-scroll-to-size-btn" id="bonkers-pick-size-btn">
+            Pick my size
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. COMPARISON TABLE: "Most Joggers Let You Down. These Don't." -->
+  <div class="bonkers-section-pad bonkers-comparison-section">
+    <div class="bonkers-container">
+      <div class="bonkers-section-header">
+        <span class="bonkers-tag-italic">See the Bonkers Corner difference</span>
+        <h2 class="bonkers-section-title">
+          Most Joggers Let You Down. <br>
+          <span class="font-italic-accent">These Don't.</span>
+        </h2>
+        <p class="bonkers-section-subtitle">What you get with this pair next to a typical pair of joggers.</p>
+      </div>
+
+      <div class="bonkers-comparison-grid">
+        <!-- Left: Bonkers Corner (Dark Highlighted) -->
+        <div class="comparison-col bonkers-col">
+          <div class="comparison-head">
+            <span class="comparison-brand-logo">BONKERS<br>CORNER</span>
+          </div>
+          <ul class="comparison-list">
+            <li>
+              <span class="comp-check">✓</span>
+              <span class="comp-text">Heavyweight, hangs clean (340 GSM)</span>
+            </li>
+            <li>
+              <span class="comp-check">✓</span>
+              <span class="comp-text">Waist stays put with reinforced eyelets</span>
+            </li>
+            <li>
+              <span class="comp-check">✓</span>
+              <span class="comp-text">Pay on delivery with instant UPI verify</span>
+            </li>
+            <li>
+              <span class="comp-check">✓</span>
+              <span class="comp-text">Free exchange within 15 days</span>
+            </li>
+            <li>
+              <span class="comp-check">✓</span>
+              <span class="comp-text">90-day stitch & fabric cover</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Right: Typical Joggers (Muted Gray) -->
+        <div class="comparison-col typical-col">
+          <div class="comparison-head">
+            <span class="comparison-brand-typical">Typical joggers</span>
+          </div>
+          <ul class="comparison-list">
+            <li>
+              <span class="comp-cross">✕</span>
+              <span class="comp-text">Thin fabric that goes shapeless</span>
+            </li>
+            <li>
+              <span class="comp-cross">✕</span>
+              <span class="comp-text">Waistband that rolls or digs in</span>
+            </li>
+            <li>
+              <span class="comp-cross">✕</span>
+              <span class="comp-text">Often prepaid only</span>
+            </li>
+            <li>
+              <span class="comp-cross">✕</span>
+              <span class="comp-text">Short or no return window</span>
+            </li>
+            <li>
+              <span class="comp-cross">✕</span>
+              <span class="comp-text">No cover once it ships</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. GUARANTEE BANNER: "Covered By Our 90-Day Guarantee" -->
+  <div class="bonkers-guarantee-full-banner">
+    <div class="bonkers-container">
+      <div class="guarantee-inner-card">
+        <span class="guarantee-overhead">Zero risk on your end.</span>
+        <h2 class="guarantee-main-title">
+          Covered By Our <br>
+          <span class="font-italic-accent">90-Day Guarantee</span>
+        </h2>
+        <p class="guarantee-description">
+          Stitch or fabric defect in 90 days? We cover it. Size off? Exchange it free within 15 days of delivery.
+        </p>
+
+        <div class="guarantee-proof-row">
+          <div class="proof-rating-pill">
+            <span class="proof-star">★</span>
+            <span class="proof-rating-text">5.0 rating from 473 verified customers</span>
+          </div>
+          <div class="proof-sharktank-pill">
+            <span class="shark-badge">SHARK TANK INDIA</span>
+            <span>As seen on Shark Tank India</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. REVIEWS & TESTIMONIALS: "What People Say After Wearing Them" -->
+  <div class="bonkers-section-pad bonkers-testimonials-section">
+    <div class="bonkers-container">
+      <div class="bonkers-section-header">
+        <div class="bonkers-stars-row">
+          ★★★★★ <span class="stars-sub">473 reviews. All verified buyers.</span>
+        </div>
+        <h2 class="bonkers-section-title">
+          What People Say <br>
+          <span class="font-italic-accent">After Wearing Them</span>
+        </h2>
+        <p class="bonkers-section-subtitle">Reviews from verified buyers of the Black Everyday Joggers.</p>
+      </div>
+
+      <div class="bonkers-reviews-cards-row">
+        <!-- Review 1 -->
+        <div class="bonkers-review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-quote">"Material of the joggers is amazing and fitting is also good 😊 It holds structure after dozens of washes without fading."</p>
+          <div class="review-author">
+            <strong>Sachin Kumar</strong>
+            <span class="verified-tag">Verified buyer</span>
+          </div>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="bonkers-review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-quote">"Honestly it has become my go-to weekend wear and also for and design is very good. Loved buying this from the brand directly!"</p>
+          <div class="review-author">
+            <strong>Harshvardhan Sharma</strong>
+            <span class="verified-tag">Verified buyer</span>
+          </div>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="bonkers-review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-quote">"One of the most comfortable joggers I have ever tried. Fits well and looks sharp with hoodies, tees or oversized overshirts."</p>
+          <div class="review-author">
+            <strong>Aman Verma</strong>
+            <span class="verified-tag">Verified buyer</span>
+          </div>
+        </div>
+
+        <!-- Review 4 -->
+        <div class="bonkers-review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-quote">"Great quality, heavyweight material as described. Definitely worth every rupee. Replacing my foreign brands with this!"</p>
+          <div class="review-author">
+            <strong>Karan Malhotra</strong>
+            <span class="verified-tag">Verified buyer</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. FREQUENTLY ASKED QUESTIONS (FAQ) -->
+  <div class="bonkers-section-pad bonkers-faq-section">
+    <div class="bonkers-container bonkers-faq-container">
+      <div class="bonkers-section-header">
+        <h2 class="bonkers-section-title">
+          Frequently Asked <span class="font-italic-accent">Questions</span>
+        </h2>
+      </div>
+
+      <div class="bonkers-faq-accordion-list">
+        <details class="bonkers-faq-item">
+          <summary class="bonkers-faq-summary">
+            <span>How do the Everyday Joggers fit?</span>
+            <span class="faq-toggle-icon">+</span>
+          </summary>
+          <div class="bonkers-faq-content">
+            <p>They are cut in a relaxed street-taper silhouette. Relaxed through the thigh with a clean hang and gentle taper at the ankle, so you get modern structure without feeling squeezed.</p>
+          </div>
+        </details>
+
+        <details class="bonkers-faq-item">
+          <summary class="bonkers-faq-summary">
+            <span>Which size should I order?</span>
+            <span class="faq-toggle-icon">+</span>
+          </summary>
+          <div class="bonkers-faq-content">
+            <p>Our joggers fit true to size. If you normally wear a 32 waist, order size M. If you are between two sizes or prefer an exaggerated oversized drape, we recommend choosing one size up.</p>
+          </div>
+        </details>
+
+        <details class="bonkers-faq-item">
+          <summary class="bonkers-faq-summary">
+            <span>What fabric are they made of?</span>
+            <span class="faq-toggle-icon">+</span>
+          </summary>
+          <div class="bonkers-faq-content">
+            <p>Custom-milled 340 GSM 100% combed loopback French Terry cotton. Heavyweight, breathable, and pre-shrunk for durability.</p>
+          </div>
+        </details>
+
+        <details class="bonkers-faq-item">
+          <summary class="bonkers-faq-summary">
+            <span>How do I wash them?</span>
+            <span class="faq-toggle-icon">+</span>
+          </summary>
+          <div class="bonkers-faq-content">
+            <p>Turn inside out and wash on a cold, gentle machine cycle with like dark colors. Flat dry in shade or tumble dry on delicate low.</p>
+          </div>
+        </details>
+
+        <details class="bonkers-faq-item">
+          <summary class="bonkers-faq-summary">
+            <span>How long does delivery take?</span>
+            <span class="faq-toggle-icon">+</span>
+          </summary>
+          <div class="bonkers-faq-content">
+            <p>Orders are dispatched from our warehouse within 24 hours. Standard metro delivery arrives in 3-5 business days; rest of India in 4-7 days.</p>
+          </div>
+        </details>
+
+        <details class="bonkers-faq-item">
+          <summary class="bonkers-faq-summary">
+            <span>Can I pay cash on delivery?</span>
+            <span class="faq-toggle-icon">+</span>
+          </summary>
+          <div class="bonkers-faq-content">
+            <p>Yes, Cash on Delivery (COD) is available across India. You can also pay via UPI upon delivery for extra convenience.</p>
+          </div>
+        </details>
+
+        <details class="bonkers-faq-item">
+          <summary class="bonkers-faq-summary">
+            <span>What is your returns and exchange policy?</span>
+            <span class="faq-toggle-icon">+</span>
+          </summary>
+          <div class="bonkers-faq-content">
+            <p>We provide a 15-day hassle-free doorstep exchange policy. If the fit isn't right, initiate an exchange from your order portal and our courier will swap it right at your door.</p>
+          </div>
+        </details>
+
+        <details class="bonkers-faq-item">
+          <summary class="bonkers-faq-summary">
+            <span>How do refunds work?</span>
+            <span class="faq-toggle-icon">+</span>
+          </summary>
+          <div class="bonkers-faq-content">
+            <p>Approved returns are processed within 48 hours of inspection. Refunds are sent back to the original payment source or instant UPI.</p>
+          </div>
+        </details>
+
+        <details class="bonkers-faq-item">
+          <summary class="bonkers-faq-summary">
+            <span>What does the 90-day guarantee cover?</span>
+            <span class="faq-toggle-icon">+</span>
+          </summary>
+          <div class="bonkers-faq-content">
+            <p>Any stitch unravelling, seam breakage, or premature fabric defect under normal wear within 90 days of receipt is covered with a free repair or replacement.</p>
+          </div>
+        </details>
+
+        <details class="bonkers-faq-item">
+          <summary class="bonkers-faq-summary">
+            <span>How do I reach customer support?</span>
+            <span class="faq-toggle-icon">+</span>
+          </summary>
+          <div class="bonkers-faq-content">
+            <p>Our team is available Monday to Saturday 10 AM to 7 PM IST via WhatsApp at +91 99999 88888 or email at support@bonkerscorner.com.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9. SIZE GUIDE SECTION -->
+  <div class="bonkers-section-pad bonkers-size-chart-section" id="bonkers-size-guide-section">
+    <div class="bonkers-container bonkers-size-chart-container">
+      <div class="bonkers-size-header">
+        <div class="brand-micro-logo">BONKERS CORNER</div>
+        <h2 class="size-chart-heading">CHECK YOUR WAIST AND LENGTH BEFORE YOU ORDER</h2>
+        <p class="size-chart-sub">Garment measurements. Fits true to size.</p>
+
+        <!-- Toggle IN / CM -->
+        <div class="bonkers-unit-toggle" role="radiogroup" aria-label="Measurement Units">
+          <button type="button" class="unit-btn is-active" id="unit-btn-in" data-unit="in">IN</button>
+          <button type="button" class="unit-btn" id="unit-btn-cm" data-unit="cm">CM</button>
+        </div>
+      </div>
+
+      <!-- Size Table -->
+      <div class="bonkers-table-wrapper">
+        <table class="bonkers-size-table">
+          <thead>
+            <tr>
+              <th>SIZE</th>
+              <th id="th-waist">WAIST (IN)</th>
+              <th id="th-length">LENGTH (IN)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-size="XS">
+              <td><strong>XS</strong></td>
+              <td class="cell-waist" data-in="28-30" data-cm="71-76">28-30</td>
+              <td class="cell-length" data-in="40" data-cm="101.5">40</td>
+            </tr>
+            <tr data-size="S">
+              <td><strong>S</strong></td>
+              <td class="cell-waist" data-in="30-32" data-cm="76-81">30-32</td>
+              <td class="cell-length" data-in="40.5" data-cm="103">40.5</td>
+            </tr>
+            <tr data-size="M">
+              <td><strong>M</strong></td>
+              <td class="cell-waist" data-in="32-34" data-cm="81-86">32-34</td>
+              <td class="cell-length" data-in="41" data-cm="104">41</td>
+            </tr>
+            <tr data-size="L">
+              <td><strong>L</strong></td>
+              <td class="cell-waist" data-in="34-36" data-cm="86-91">34-36</td>
+              <td class="cell-length" data-in="41.5" data-cm="105.5">41.5</td>
+            </tr>
+            <tr data-size="XL">
+              <td><strong>XL</strong></td>
+              <td class="cell-waist" data-in="36-38" data-cm="91-96.5">36-38</td>
+              <td class="cell-length" data-in="42" data-cm="106.5">42</td>
+            </tr>
+            <tr data-size="XXL">
+              <td><strong>XXL</strong></td>
+              <td class="cell-waist" data-in="38-40" data-cm="96.5-102">38-40</td>
+              <td class="cell-length" data-in="42.5" data-cm="108">42.5</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="bonkers-size-notes">
+        <p><strong>Waist:</strong> measure around your natural waistline, where your waistband usually sits.</p>
+        <p><strong>Length:</strong> measure from the top of the waistband down to where you want the hem to fall.</p>
+        <p><strong>Between two sizes?</strong> Go one size up.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 10. BONKERS CORNER FOOTER / BRANDING BAR -->
+  <footer class="bonkers-footer-section">
+    <div class="bonkers-container">
+      <div class="bonkers-footer-branding">
+        <h2 class="bonkers-footer-logo">BONKERS<br>CORNER</h2>
+        <div class="bonkers-footer-socials">
+          <a href="#" aria-label="Facebook">
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95C18.05 21.45 22 17.18 22 12z"/></svg>
+          </a>
+          <a href="#" aria-label="X (Twitter)">
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a href="#" aria-label="Instagram">
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <a href="#" aria-label="YouTube">
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </a>
+          <a href="#" aria-label="Pinterest">
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0a12 12 0 0 0-4.37 23.18c-.06-.94-.12-2.39.02-3.42l.96-4.08s-.24-.49-.24-1.22c0-1.14.66-2 1.48-2 .7 0 1.04.52 1.04 1.15 0 .7-.45 1.76-.68 2.73-.19.82.41 1.49 1.22 1.49 1.46 0 2.58-1.54 2.58-3.77 0-1.97-1.42-3.35-3.44-3.35-2.51 0-3.98 1.88-3.98 3.83 0 .76.29 1.57.66 2.01.07.09.08.17.06.26l-.25 1.02c-.04.16-.13.2-.3.12-1.12-.52-1.82-2.16-1.82-3.48 0-2.83 2.06-5.43 5.93-5.43 3.11 0 5.53 2.22 5.53 5.18 0 3.09-1.95 5.58-4.66 5.58-.91 0-1.77-.47-2.06-1.03l-.56 2.14c-.2 0.78-.75 1.75-1.12 2.35A11.98 11.98 0 1 0 12 0z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="bonkers-footer-grid">
+        <div class="footer-col">
+          <h3 class="footer-col-title">SHOP</h3>
+          <ul class="footer-links">
+            <li><a href="#">Best Sellers</a></li>
+            <li><a href="#">New Drops</a></li>
+            <li><a href="#">Oversized Tees</a></li>
+            <li><a href="#">Heavyweight Joggers</a></li>
+            <li><a href="#">Cargo Pants</a></li>
+            <li><a href="#">Hoodies & Sweatshirts</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">TRENDING</h3>
+          <ul class="footer-links">
+            <li><a href="#">Anime Edition</a></li>
+            <li><a href="#">Streetwear Classics</a></li>
+            <li><a href="#">Acid Wash Tees</a></li>
+            <li><a href="#">Bottomwear Essentials</a></li>
+            <li><a href="#">Winterwear Drop</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">INFO</h3>
+          <ul class="footer-links">
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Contact Support</a></li>
+            <li><a href="#">Track Order</a></li>
+            <li><a href="#">Returns & Exchanges</a></li>
+            <li><a href="#">Terms & Conditions</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">EXPLORE</h3>
+          <ul class="footer-links">
+            <li><a href="#">Shark Tank Story</a></li>
+            <li><a href="#">Store Locator</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Fabric Technology</a></li>
+            <li><a href="#">Student Discount</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bonkers-footer-bottom">
+        <p>© {{ 'now' | date: '%Y' }} Bonkers Corner. All Rights Reserved. Engineered for Comfort & Attitude.</p>
+      </div>
+    </div>
+  </footer>
+</section>
+
+{% stylesheet %}
+  /* Reset & Design Tokens */
+  .bonkers-pdp-section {
+    --bg-white: #FFFFFF;
+    --bg-soft: #F7F7F7;
+    --bg-dark: #111111;
+    --text-primary: #111111;
+    --text-muted: #666666;
+    --text-subtle: #8E8E93;
+    --border-light: #E5E5E5;
+    --border-dark: #111111;
+    --red-save: #E11D48;
+    --gold-star: #F59E0B;
+    --font-heading: 'Syne', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-white);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+    box-sizing: border-box;
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  .bonkers-pdp-section * {
+    box-sizing: border-box;
+  }
+
+  .bonkers-container {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .bonkers-section-pad {
+    padding: 80px 0;
+  }
+
+  .font-italic-accent {
+    font-style: italic;
+    font-weight: inherit;
+  }
+
+  /* 1. TICKER */
+  .bonkers-ticker-wrapper {
+    background-color: var(--bg-dark);
+    color: #FFFFFF;
+    padding: 10px 0;
+    overflow: hidden;
+    white-space: nowrap;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .bonkers-ticker-track {
+    display: flex;
+    width: max-content;
+    animation: bonkersTickerScroll 28s linear infinite;
+  }
+  .bonkers-ticker-content {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding-right: 20px;
+  }
+  .ticker-dot {
+    color: rgba(255, 255, 255, 0.4);
+  }
+  @keyframes bonkersTickerScroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* 2. HERO PRODUCT */
+  .bonkers-hero-container {
+    padding-top: 36px;
+    padding-bottom: 60px;
+  }
+  .bonkers-hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+
+  /* Desktop Gallery */
+  .bonkers-desktop-gallery {
+    display: flex;
+    gap: 16px;
+    position: sticky;
+    top: 24px;
+  }
+  .bonkers-thumbs-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 76px;
+    flex-shrink: 0;
+  }
+  .bonkers-thumb-btn {
+    border: 1.5px solid transparent;
+    padding: 0;
+    background: #EFEFEF;
+    cursor: pointer;
+    border-radius: 4px;
+    overflow: hidden;
+    transition: all 0.2s ease;
+    aspect-ratio: 3/4;
+  }
+  .bonkers-thumb-btn.is-active,
+  .bonkers-thumb-btn:hover {
+    border-color: var(--text-primary);
+  }
+  .bonkers-thumb-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .bonkers-main-photo-wrapper {
+    position: relative;
+    flex-grow: 1;
+    background: #F4F4F4;
+    border-radius: 8px;
+    overflow: hidden;
+    aspect-ratio: 3/4;
+  }
+  .bonkers-main-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: opacity 0.25s ease;
+  }
+  .bonkers-wishlist-float {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.9);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-primary);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+  .bonkers-wishlist-float:hover {
+    transform: scale(1.1);
+    background: #FFFFFF;
+  }
+
+  /* Mobile Carousel */
+  .bonkers-mobile-carousel {
+    display: none;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3/4;
+    overflow: hidden;
+    background: #F4F4F4;
+  }
+  .bonkers-mobile-slides {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .bonkers-mobile-slides::-webkit-scrollbar {
+    display: none;
+  }
+  .bonkers-mobile-slide {
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+    scroll-snap-align: start;
+  }
+  .bonkers-mobile-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .bonkers-carousel-counter {
+    position: absolute;
+    bottom: 16px;
+    right: 16px;
+    background: rgba(17, 17, 17, 0.75);
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+    backdrop-filter: blur(4px);
+  }
+
+  /* Right Column: Info Card */
+  .bonkers-product-info-card {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .bonkers-product-title {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    margin: 0;
+    line-height: 1.2;
+  }
+  .bonkers-price-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .bonkers-compare-price {
+    font-size: 16px;
+    color: var(--text-muted);
+    text-decoration: line-through;
+  }
+  .bonkers-sale-price {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+  .bonkers-save-badge {
+    background-color: var(--red-save);
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 3px;
+    text-transform: uppercase;
+  }
+  .bonkers-shipping-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: -8px;
+  }
+  .bonkers-shipping-note span {
+    text-decoration: underline;
+  }
+
+  /* Guarantee Callout Badge */
+  .bonkers-guarantee-badge-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #F3F4F6;
+    border: 1px solid #E5E7EB;
+    border-radius: 6px;
+    padding: 10px 14px;
+  }
+  .guarantee-icon {
+    color: var(--text-primary);
+    flex-shrink: 0;
+  }
+  .guarantee-text {
+    display: flex;
+    flex-direction: column;
+    font-size: 12px;
+  }
+  .guarantee-text strong {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  .guarantee-text span {
+    color: var(--text-muted);
+    font-size: 11px;
+  }
+
+  /* Star Rating */
+  .bonkers-reviews-rating-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .bonkers-stars {
+    color: var(--gold-star);
+    font-size: 14px;
+    letter-spacing: 2px;
+  }
+  .bonkers-reviews-count {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  /* Size Selector */
+  .bonkers-size-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 8px;
+  }
+  .bonkers-selector-label {
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .bonkers-sizing-guide-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-primary);
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  /* Dynamic Measurement Pill */
+  .bonkers-measurement-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #F7F7F7;
+    border: 1px solid #EBEBEB;
+    border-radius: 4px;
+    padding: 6px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: #333333;
+    text-transform: uppercase;
+  }
+
+  .bonkers-size-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+  }
+  .bonkers-size-btn {
+    background: #FFFFFF;
+    border: 1px solid var(--border-light);
+    border-radius: 4px;
+    padding: 10px 0;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s ease;
+  }
+  .bonkers-size-btn:hover {
+    border-color: var(--text-primary);
+  }
+  .bonkers-size-btn.is-active {
+    border-color: var(--text-primary);
+    background: var(--text-primary);
+    color: #FFFFFF;
+  }
+
+  /* Color Swatches Grid */
+  .bonkers-color-header-row {
+    margin-top: 8px;
+  }
+  .bonkers-color-swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+  }
+  .bonkers-swatch-item {
+    background: #F4F4F4;
+    border: 1.5px solid transparent;
+    border-radius: 6px;
+    padding: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1;
+    transition: border-color 0.2s ease;
+  }
+  .bonkers-swatch-item:hover,
+  .bonkers-swatch-item.is-active {
+    border-color: var(--text-primary);
+  }
+  .swatch-color-circle {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: var(--swatch-hex);
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,0.1);
+  }
+
+  /* Cart CTA Row */
+  .bonkers-cart-cta-row {
+    display: flex;
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .bonkers-quantity-selector {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--border-light);
+    border-radius: 4px;
+    background: #FFFFFF;
+    width: 108px;
+    height: 48px;
+    flex-shrink: 0;
+  }
+  .qty-btn {
+    background: none;
+    border: none;
+    width: 36px;
+    height: 100%;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-primary);
+  }
+  .qty-btn:hover {
+    background: #F4F4F4;
+  }
+  .qty-input {
+    width: 36px;
+    border: none;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 700;
+    background: transparent;
+    -moz-appearance: textfield;
+  }
+  .qty-input::-webkit-outer-spin-button,
+  .qty-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+  }
+  .bonkers-add-to-cart-btn {
+    flex-grow: 1;
+    height: 48px;
+    background: var(--bg-dark);
+    color: #FFFFFF;
+    border: 1.5px solid var(--bg-dark);
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+  }
+  .bonkers-add-to-cart-btn:hover {
+    background: #2A2A2A;
+  }
+
+  /* Special Offers */
+  .bonkers-special-offers-box {
+    background: #0F0F11;
+    color: #FFFFFF;
+    border-radius: 6px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .offers-header-tag {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .tag-title {
+    font-size: 11px;
+    color: #A1A1AA;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .tag-badge {
+    background: #27272A;
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 3px;
+    color: #FFFFFF;
+  }
+  .offers-banner-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .discount-badge-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #27272A;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    color: #E4E4E7;
+  }
+  .discount-title {
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .discount-sub {
+    font-size: 11px;
+    color: #A1A1AA;
+  }
+  .offers-slider-dots {
+    display: flex;
+    gap: 4px;
+    margin-top: 4px;
+  }
+  .dot-bar {
+    height: 2px;
+    flex: 1;
+    background: #3F3F46;
+    border-radius: 2px;
+  }
+  .dot-bar.is-active {
+    background: #FFFFFF;
+  }
+
+  /* Trust Badges 3 Grid */
+  .bonkers-trust-badges-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    padding: 16px 0;
+    border-top: 1px solid var(--border-light);
+    border-bottom: 1px solid var(--border-light);
+    text-align: center;
+  }
+  .trust-badge-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .trust-icon {
+    color: var(--text-primary);
+  }
+  .trust-title {
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .trust-subtitle {
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  /* Product Details Accordions */
+  .bonkers-accordion-group {
+    display: flex;
+    flex-direction: column;
+  }
+  .bonkers-details-item {
+    border-bottom: 1px solid var(--border-light);
+  }
+  .bonkers-details-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+  }
+  .bonkers-details-summary::-webkit-details-marker {
+    display: none;
+  }
+  .bonkers-details-plus {
+    font-size: 16px;
+    font-weight: 400;
+    transition: transform 0.2s ease;
+  }
+  .bonkers-details-item[open] .bonkers-details-plus {
+    transform: rotate(45deg);
+  }
+  .bonkers-details-content {
+    padding-bottom: 14px;
+    font-size: 12px;
+    color: #4B5563;
+    line-height: 1.6;
+  }
+
+  /* 3. FEATURE HIGHLIGHTS */
+  .bonkers-features-section {
+    background-color: #FAFAFA;
+  }
+  .bonkers-section-header {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+  .bonkers-tag-italic {
+    display: block;
+    font-size: 13px;
+    font-style: italic;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+  .bonkers-section-title {
+    font-size: 36px;
+    font-weight: 800;
+    line-height: 1.15;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    margin: 0;
+  }
+  .bonkers-section-subtitle {
+    font-size: 15px;
+    color: var(--text-muted);
+    margin-top: 10px;
+  }
+  .bonkers-feature-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .bonkers-feature-card {
+    background: #FFFFFF;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    border: 1px solid #EBEBEB;
+    display: flex;
+    flex-direction: column;
+  }
+  .feature-card-media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+    overflow: hidden;
+    background: #111111;
+  }
+  .feature-card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+  }
+  .bonkers-feature-card:hover .feature-card-media img {
+    transform: scale(1.04);
+  }
+  .feature-watermark {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    background: rgba(0,0,0,0.6);
+    color: #FFFFFF;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    padding: 3px 6px;
+    border-radius: 2px;
+  }
+  .feature-card-body {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .feature-card-heading {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0;
+    line-height: 1.3;
+  }
+  .feature-card-text {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  /* 4. VALUE PROPOSITION */
+  .bonkers-value-prop-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+    background: #F9F9F9;
+    border-radius: 12px;
+    padding: 48px;
+    border: 1px solid #ECECEC;
+  }
+  .value-prop-image-wrap {
+    border-radius: 8px;
+    overflow: hidden;
+    aspect-ratio: 4/5;
+  }
+  .value-prop-image-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .value-prop-content-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .value-prop-title {
+    font-size: 38px;
+    font-weight: 800;
+    line-height: 1.15;
+    text-transform: uppercase;
+    margin: 0;
+  }
+  .value-prop-body {
+    font-size: 16px;
+    color: #4B5563;
+    line-height: 1.6;
+    margin: 0;
+  }
+  .bonkers-btn-solid {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-dark);
+    color: #FFFFFF;
+    padding: 14px 28px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    width: fit-content;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: background 0.2s ease;
+  }
+  .bonkers-btn-solid:hover {
+    background: #2B2B2B;
+  }
+
+  /* 5. COMPARISON SECTION */
+  .bonkers-comparison-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .comparison-col {
+    border-radius: 8px;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+  }
+  .comparison-col.bonkers-col {
+    background: var(--bg-dark);
+    color: #FFFFFF;
+  }
+  .comparison-col.typical-col {
+    background: #F3F4F6;
+    color: var(--text-primary);
+  }
+  .comparison-head {
+    margin-bottom: 24px;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+  }
+  .comparison-brand-logo {
+    font-size: 24px;
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+  }
+  .comparison-brand-typical {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+  .comparison-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .comparison-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+  }
+  .comp-check {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    color: #000000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+  .comp-cross {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #D1D5DB;
+    color: #374151;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* 6. GUARANTEE FULL BANNER */
+  .bonkers-guarantee-full-banner {
+    background: #000000;
+    color: #FFFFFF;
+    padding: 80px 0;
+    text-align: center;
+  }
+  .guarantee-inner-card {
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+  .guarantee-overhead {
+    font-size: 13px;
+    font-style: italic;
+    color: #9CA3AF;
+  }
+  .guarantee-main-title {
+    font-size: 40px;
+    font-weight: 800;
+    line-height: 1.15;
+    text-transform: uppercase;
+    margin: 0;
+  }
+  .guarantee-description {
+    font-size: 15px;
+    color: #D1D5DB;
+    max-width: 580px;
+    line-height: 1.6;
+    margin: 0;
+  }
+  .guarantee-proof-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+  }
+  .proof-rating-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #1F2937;
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .proof-star {
+    color: var(--gold-star);
+  }
+  .proof-sharktank-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #1F2937;
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .shark-badge {
+    background: #3B82F6;
+    color: #FFFFFF;
+    font-size: 9px;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 3px;
+  }
+
+  /* 7. TESTIMONIALS SECTION */
+  .bonkers-stars-row {
+    color: var(--gold-star);
+    font-size: 14px;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+  .stars-sub {
+    color: var(--text-muted);
+    font-size: 12px;
+    letter-spacing: normal;
+    margin-left: 6px;
+  }
+  .bonkers-reviews-cards-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .bonkers-review-card {
+    background: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .review-stars {
+    color: var(--gold-star);
+    font-size: 12px;
+    letter-spacing: 2px;
+  }
+  .review-quote {
+    font-size: 13px;
+    color: #374151;
+    line-height: 1.5;
+    margin: 0;
+    flex-grow: 1;
+  }
+  .review-author {
+    display: flex;
+    flex-direction: column;
+    font-size: 12px;
+  }
+  .verified-tag {
+    font-size: 11px;
+    color: #059669;
+    font-weight: 500;
+  }
+
+  /* 8. FAQ SECTION */
+  .bonkers-faq-container {
+    max-width: 800px;
+  }
+  .bonkers-faq-accordion-list {
+    display: flex;
+    flex-direction: column;
+  }
+  .bonkers-faq-item {
+    border-bottom: 1px solid var(--border-light);
+  }
+  .bonkers-faq-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 0;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+  }
+  .bonkers-faq-summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq-toggle-icon {
+    font-size: 20px;
+    font-weight: 400;
+    transition: transform 0.2s ease;
+  }
+  .bonkers-faq-item[open] .faq-toggle-icon {
+    transform: rotate(45deg);
+  }
+  .bonkers-faq-content {
+    padding-bottom: 18px;
+    font-size: 14px;
+    color: #4B5563;
+    line-height: 1.6;
+  }
+
+  /* 9. SIZE GUIDE */
+  .bonkers-size-chart-section {
+    background: #FAFAFA;
+  }
+  .bonkers-size-chart-container {
+    max-width: 760px;
+  }
+  .bonkers-size-header {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  .brand-micro-logo {
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    margin-bottom: 8px;
+  }
+  .size-chart-heading {
+    font-size: 22px;
+    font-weight: 800;
+    margin: 0 0 6px 0;
+  }
+  .size-chart-sub {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin: 0 0 16px 0;
+  }
+  .bonkers-unit-toggle {
+    display: inline-flex;
+    background: #E5E7EB;
+    border-radius: 30px;
+    padding: 3px;
+  }
+  .unit-btn {
+    border: none;
+    background: none;
+    padding: 5px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .unit-btn.is-active {
+    background: #111111;
+    color: #FFFFFF;
+  }
+  .bonkers-table-wrapper {
+    background: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .bonkers-size-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+    font-size: 13px;
+  }
+  .bonkers-size-table th {
+    background: #111111;
+    color: #FFFFFF;
+    padding: 12px;
+    font-weight: 700;
+    font-size: 12px;
+  }
+  .bonkers-size-table td {
+    padding: 12px;
+    border-bottom: 1px solid #F3F4F6;
+  }
+  .bonkers-size-table tr:hover {
+    background: #F9FAFB;
+  }
+  .bonkers-size-notes {
+    margin-top: 16px;
+    font-size: 12px;
+    color: #6B7280;
+    line-height: 1.6;
+  }
+  .bonkers-size-notes p {
+    margin: 4px 0;
+  }
+
+  /* 10. FOOTER */
+  .bonkers-footer-section {
+    background: #0A0A0A;
+    color: #FFFFFF;
+    padding: 60px 0 24px 0;
+  }
+  .bonkers-footer-branding {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 36px;
+    border-bottom: 1px solid #222222;
+    margin-bottom: 36px;
+  }
+  .bonkers-footer-logo {
+    font-size: 32px;
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+    margin: 0;
+  }
+  .bonkers-footer-socials {
+    display: flex;
+    gap: 16px;
+  }
+  .bonkers-footer-socials a {
+    color: #9CA3AF;
+    transition: color 0.2s ease;
+  }
+  .bonkers-footer-socials a:hover {
+    color: #FFFFFF;
+  }
+  .bonkers-footer-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+    margin-bottom: 48px;
+  }
+  .footer-col-title {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #FFFFFF;
+    margin: 0 0 16px 0;
+  }
+  .footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .footer-links a {
+    color: #9CA3AF;
+    text-decoration: none;
+    font-size: 13px;
+    transition: color 0.2s ease;
+  }
+  .footer-links a:hover {
+    color: #FFFFFF;
+  }
+  .bonkers-footer-bottom {
+    text-align: center;
+    border-top: 1px solid #1F1F1F;
+    padding-top: 24px;
+    font-size: 11px;
+    color: #6B7280;
+  }
+
+  /* ========================================================
+     RESPONSIVE BREAKPOINTS (Mobile Pixel-to-Pixel match)
+     ======================================================== */
+  @media (max-width: 992px) {
+    .bonkers-hero-grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+    .bonkers-desktop-gallery {
+      display: none;
+    }
+    .bonkers-mobile-carousel {
+      display: block;
+    }
+    .bonkers-feature-cards-grid {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    .bonkers-value-prop-card {
+      grid-template-columns: 1fr;
+      padding: 24px;
+    }
+    .bonkers-comparison-grid {
+      grid-template-columns: 1fr;
+    }
+    .bonkers-reviews-cards-row {
+      grid-template-columns: 1fr;
+    }
+    .bonkers-footer-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .bonkers-container {
+      padding: 0 16px;
+    }
+    .bonkers-section-pad {
+      padding: 56px 0;
+    }
+    .bonkers-section-title {
+      font-size: 26px;
+    }
+    .bonkers-product-title {
+      font-size: 22px;
+    }
+    .value-prop-title {
+      font-size: 28px;
+    }
+    .guarantee-main-title {
+      font-size: 28px;
+    }
+    .bonkers-color-swatch-grid {
+      grid-template-columns: repeat(5, 1fr);
+    }
+    .bonkers-footer-grid {
+      grid-template-columns: 1fr;
+    }
+    .bonkers-footer-branding {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 20px;
+    }
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  document.addEventListener('DOMContentLoaded', function() {
+    const section = document.querySelector('.bonkers-pdp-section');
+    if (!section) return;
+
+    // 1. Desktop Thumbnail Switcher
+    const thumbs = section.querySelectorAll('.bonkers-thumb-btn');
+    const mainImg = section.querySelector('.bonkers-main-photo');
+    thumbs.forEach(thumb => {
+      thumb.addEventListener('click', () => {
+        thumbs.forEach(t => t.classList.remove('is-active'));
+        thumb.classList.add('is-active');
+        const img = thumb.querySelector('img');
+        if (img && mainImg) {
+          mainImg.src = img.src.replace('w=800', 'w=1200');
+        }
+      });
+    });
+
+    // 2. Mobile Carousel Counter Tracker
+    const mobileCarousel = section.querySelector('.bonkers-mobile-slides');
+    const currentSlideCounter = section.querySelector('[id^="bonkers-slide-current"]');
+    if (mobileCarousel && currentSlideCounter) {
+      mobileCarousel.addEventListener('scroll', () => {
+        const slideWidth = mobileCarousel.clientWidth;
+        const index = Math.round(mobileCarousel.scrollLeft / slideWidth) + 1;
+        currentSlideCounter.textContent = index;
+      });
+    }
+
+    // 3. Size Selector & Dynamic Measurement Pill
+    const sizeBtns = section.querySelectorAll('.bonkers-size-btn');
+    const sizeLabel = section.querySelector('#bonkers-selected-size-label');
+    const measureText = section.querySelector('#bonkers-measure-text');
+
+    sizeBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        sizeBtns.forEach(b => {
+          b.classList.remove('is-active');
+          b.setAttribute('aria-checked', 'false');
+        });
+        btn.classList.add('is-active');
+        btn.setAttribute('aria-checked', 'true');
+        const size = btn.dataset.size;
+        const waist = btn.dataset.waist;
+        const length = btn.dataset.length;
+
+        if (sizeLabel) sizeLabel.textContent = size;
+        if (measureText) measureText.textContent = `WAIST ${waist} | LENGTH ${length}`;
+
+        // Also highlight matching row in size table
+        const tableRows = section.querySelectorAll('.bonkers-size-table tbody tr');
+        tableRows.forEach(tr => {
+          tr.style.backgroundColor = tr.dataset.size === size ? '#F3F4F6' : '';
+        });
+      });
+    });
+
+    // 4. Color Swatches Selector
+    const swatches = section.querySelectorAll('.bonkers-swatch-item');
+    const colorLabel = section.querySelector('#bonkers-selected-color-label');
+    swatches.forEach(swatch => {
+      swatch.addEventListener('click', () => {
+        swatches.forEach(s => s.classList.remove('is-active'));
+        swatch.classList.add('is-active');
+        if (colorLabel) colorLabel.textContent = swatch.dataset.color;
+      });
+    });
+
+    // 5. Quantity Buttons
+    const qtyInput = section.querySelector('[id^="bonkers-qty-input"]');
+    const qtyMinus = section.querySelector('[id^="bonkers-qty-minus"]');
+    const qtyPlus = section.querySelector('[id^="bonkers-qty-plus"]');
+
+    if (qtyMinus && qtyInput) {
+      qtyMinus.addEventListener('click', () => {
+        let val = parseInt(qtyInput.value) || 1;
+        if (val > 1) qtyInput.value = val - 1;
+      });
+    }
+    if (qtyPlus && qtyInput) {
+      qtyPlus.addEventListener('click', () => {
+        let val = parseInt(qtyInput.value) || 1;
+        if (val < 10) qtyInput.value = val + 1;
+      });
+    }
+
+    // 6. Smooth Scroll To Size Guide / Size Selector
+    const sizeGuideLink = section.querySelector('#bonkers-size-guide-trigger');
+    const sizeGuideSection = section.querySelector('#bonkers-size-guide-section');
+    if (sizeGuideLink && sizeGuideSection) {
+      sizeGuideLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        sizeGuideSection.scrollIntoView({ behavior: 'smooth' });
+      });
+    }
+
+    const pickSizeBtn = section.querySelector('#bonkers-pick-size-btn');
+    if (pickSizeBtn) {
+      pickSizeBtn.addEventListener('click', () => {
+        const sizeArea = section.querySelector('.bonkers-size-grid');
+        if (sizeArea) sizeArea.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    }
+
+    // 7. Unit Toggle IN / CM in Size Table
+    const inBtn = section.querySelector('#unit-btn-in');
+    const cmBtn = section.querySelector('#unit-btn-cm');
+    const thWaist = section.querySelector('#th-waist');
+    const thLength = section.querySelector('#th-length');
+    const waistCells = section.querySelectorAll('.cell-waist');
+    const lengthCells = section.querySelectorAll('.cell-length');
+
+    function setUnit(unit) {
+      if (unit === 'in') {
+        inBtn.classList.add('is-active');
+        cmBtn.classList.remove('is-active');
+        thWaist.textContent = 'WAIST (IN)';
+        thLength.textContent = 'LENGTH (IN)';
+        waistCells.forEach(cell => cell.textContent = cell.dataset.in);
+        lengthCells.forEach(cell => cell.textContent = cell.dataset.in);
+      } else {
+        cmBtn.classList.add('is-active');
+        inBtn.classList.remove('is-active');
+        thWaist.textContent = 'WAIST (CM)';
+        thLength.textContent = 'LENGTH (CM)';
+        waistCells.forEach(cell => cell.textContent = cell.dataset.cm);
+        lengthCells.forEach(cell => cell.textContent = cell.dataset.cm);
+      }
+    }
+
+    if (inBtn && cmBtn) {
+      inBtn.addEventListener('click', () => setUnit('in'));
+      cmBtn.addEventListener('click', () => setUnit('cm'));
+    }
+
+    // 8. Add To Cart Button AJAX feedback
+    const addCartBtn = section.querySelector('[id^="bonkers-add-cart-btn"]');
+    if (addCartBtn) {
+      addCartBtn.addEventListener('click', () => {
+        const originalText = addCartBtn.innerText;
+        addCartBtn.innerText = 'ADDING...';
+        setTimeout(() => {
+          addCartBtn.innerText = 'ADDED TO CART ✓';
+          setTimeout(() => {
+            addCartBtn.innerText = originalText;
+          }, 1500);
+        }, 400);
+      });
+    }
+  });
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Bonkers Everyday Joggers",
+  "tag": "section",
+  "class": "section-bonkers-everyday-joggers",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Ticker Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_ticker",
+      "label": "Show Announcement Ticker",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "ticker_text_1",
+      "label": "Ticker Text 1",
+      "default": "500,000+ GUYS ACROSS INDIA"
+    },
+    {
+      "type": "text",
+      "id": "ticker_text_2",
+      "label": "Ticker Text 2",
+      "default": "PAY ON DELIVERY"
+    },
+    {
+      "type": "text",
+      "id": "ticker_text_3",
+      "label": "Ticker Text 3",
+      "default": "5% OFF PREPAID ORDERS"
+    },
+    {
+      "type": "text",
+      "id": "ticker_text_4",
+      "label": "Ticker Text 4",
+      "default": "DELIVERED IN 4 TO 7 WORKING DAYS"
+    },
+    {
+      "type": "text",
+      "id": "ticker_text_5",
+      "label": "Ticker Text 5",
+      "default": "FREE EXCHANGE WITHIN 15 DAYS"
+    },
+    {
+      "type": "text",
+      "id": "ticker_text_6",
+      "label": "Ticker Text 6",
+      "default": "90-DAY STITCH & FABRIC COVER"
+    },
+    {
+      "type": "header",
+      "content": "Product Information"
+    },
+    {
+      "type": "text",
+      "id": "product_title",
+      "label": "Product Title",
+      "default": "BLACK EVERYDAY JOGGERS"
+    },
+    {
+      "type": "text",
+      "id": "compare_price",
+      "label": "Compare At Price",
+      "default": "Rs.1,499.00"
+    },
+    {
+      "type": "text",
+      "id": "sale_price",
+      "label": "Sale Price",
+      "default": "Rs.1,399.00"
+    },
+    {
+      "type": "text",
+      "id": "save_text",
+      "label": "Save Badge Text",
+      "default": "SAVE 7%"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Bonkers Everyday Joggers"
+    }
+  ]
+}
+{% endschema %}

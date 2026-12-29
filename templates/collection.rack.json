@@ -1,0 +1,41 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "rack": {
+      "type": "snug-clothes-rack",
+      "settings": {
+        "title": "New arrivals hanging on the rack",
+        "use_collection_products": true,
+        "show_stage_header": true,
+        "left_link_label": "NEW DROPS",
+        "left_link_url": "",
+        "archive_link_label": "ARCHIVE",
+        "archive_link_url": "",
+        "cart_link_label": "CART",
+        "cta_label": "SEE AVAILABILITY",
+        "marquee_text": "NEW DROPS | LAGOS | IT'S US, NEVER THEM",
+        "full_width": true,
+        "page_width": 1400,
+        "background_color": "",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "tablet_padding_top": 0,
+        "tablet_padding_bottom": 0,
+        "mobile_padding_top": 0,
+        "mobile_padding_bottom": 0,
+        "custom_class": ""
+      }
+    }
+  },
+  "order": [
+    "rack"
+  ]
+}

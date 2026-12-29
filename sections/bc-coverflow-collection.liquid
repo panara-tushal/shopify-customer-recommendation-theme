@@ -1,0 +1,1093 @@
+{%- liquid
+  assign font = section.settings.font
+  assign product_blocks = section.blocks | where: 'type', 'product'
+  assign collection = section.settings.collection
+
+  assign use_blocks = false
+  if product_blocks.size > 0
+    assign use_blocks = true
+    assign slide_count = product_blocks.size
+  else
+    assign slide_count = collection.products.size | at_most: section.settings.products_limit
+  endif
+
+  assign main_image_index = section.settings.main_image | minus: 1
+  assign side_image_index = section.settings.side_image | minus: 1
+  assign last_index = slide_count | minus: 1
+  assign start_index = section.settings.start_slide | minus: 1 | at_most: last_index | at_least: 0
+-%}
+
+{% style %}
+  {{ font | font_face: font_display: 'swap' }}
+  {{ font | font_modify: 'weight', '400' | font_face: font_display: 'swap' }}
+
+  #{{ section.id }} {
+    --bc-cf-height: {{ section.settings.mobile_height }}svh;
+    --bc-cf-background: {{ section.settings.background_color }};
+    --bc-cf-text: {{ section.settings.text_color }};
+    --bc-cf-muted: {{ section.settings.muted_color }};
+    --bc-cf-heading-size: {{ section.settings.heading_size | times: 0.62 | round }}px;
+    --bc-cf-side-opacity: {{ section.settings.side_opacity | divided_by: 100.0 }};
+    --bc-cf-side-scale: {{ section.settings.side_scale | divided_by: 100.0 }};
+    --bc-cf-image-height: {{ section.settings.image_height_mobile }}%;
+    --bc-cf-spacing: {{ section.settings.spacing_mobile }}vw;
+    --bc-cf-duration: {{ section.settings.transition_duration }}ms;
+    --bc-cf-scroll: {{ section.settings.scroll_per_product }}vh;
+    --bc-cf-count: {{ slide_count | at_least: 1 }};
+    font-family: {{ font.family }}, {{ font.fallback_families }};
+    background: var(--bc-cf-background);
+    color: var(--bc-cf-text);
+  }
+
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.72 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.72 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    #{{ section.id }} {
+      --bc-cf-height: {{ section.settings.desktop_height }}vh;
+      --bc-cf-heading-size: {{ section.settings.heading_size }}px;
+      --bc-cf-image-height: {{ section.settings.image_height }}%;
+      --bc-cf-spacing: {{ section.settings.spacing }}vw;
+    }
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{% endstyle %}
+
+<bc-coverflow
+  id="{{ section.id }}"
+  class="bc-coverflow section-{{ section.id }}-padding{% if section.settings.blend_images %} bc-coverflow--blend{% endif %}{% if section.settings.pin_on_scroll and slide_count > 1 %} bc-coverflow--pin{% endif %} {{ section.settings.custom_class }}"
+  data-start="{{ start_index }}"
+  data-loop="{{ section.settings.loop }}"
+>
+  <div class="bc-coverflow__scroller">
+  <div
+    class="bc-coverflow__stage"
+    tabindex="0"
+    role="region"
+    aria-roledescription="carousel"
+    aria-label="{{ section.settings.heading | strip_html | escape }}"
+  >
+    {%- if section.settings.heading != blank or section.settings.text != blank or section.settings.button_label != blank -%}
+      <div class="bc-coverflow__intro">
+        {%- if section.settings.heading != blank -%}
+          <h2 class="bc-coverflow__heading">{{ section.settings.heading | escape | newline_to_br }}</h2>
+        {%- endif -%}
+        {%- if section.settings.text != blank -%}
+          <div class="bc-coverflow__text">{{ section.settings.text }}</div>
+        {%- endif -%}
+        {%- if section.settings.button_label != blank -%}
+          <a
+            class="bc-coverflow__button"
+            href="{{ section.settings.button_link | default: collection.url }}"
+          >
+            {{- section.settings.button_label | escape -}}
+          </a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div class="bc-coverflow__track">
+      {%- if slide_count > 0 -%}
+        {%- for i in (0..last_index) -%}
+          {%- liquid
+            assign block = null
+            assign custom_label = blank
+            assign main_image = blank
+            assign side_image = blank
+
+            if use_blocks
+              assign block = product_blocks[i]
+              assign product = block.settings.product
+              assign custom_label = block.settings.label
+              assign main_image = block.settings.image
+              assign side_image = block.settings.side_image
+            else
+              assign product = collection.products[i]
+            endif
+
+            if main_image == blank
+              assign main_image = product.images[main_image_index] | default: product.featured_image
+            endif
+            if side_image == blank
+              assign side_image = product.images[side_image_index] | default: main_image
+            endif
+
+            assign number = forloop.index | prepend: '0' | slice: -2, 2
+            if custom_label != blank
+              assign label = custom_label
+            elsif section.settings.label_type == 'title'
+              assign label = product.title
+            else
+              assign label = section.settings.label_prefix | append: ' ' | append: number
+            endif
+
+            assign loading = 'lazy'
+            if forloop.index0 == start_index
+              assign loading = 'eager'
+            endif
+          -%}
+          <a
+            class="bc-coverflow__slide"
+            {% if product.url != blank %}
+              href="{{ product.url }}"
+            {% else %}
+              role="link" aria-disabled="true"
+            {% endif %}
+            data-label="{{ label | escape }}"
+            aria-label="{{ product.title | default: label | escape }}"
+            draggable="false"
+            {% if block %}
+              {{ block.shopify_attributes }}
+            {% endif %}
+          >
+            {%- if main_image != blank -%}
+              {{
+                main_image
+                | image_url: width: 1200
+                | image_tag:
+                  widths: '360, 540, 720, 900, 1200',
+                  sizes: '(min-width: 750px) 34vw, 70vw',
+                  loading: loading,
+                  alt: '',
+                  draggable: 'false',
+                  class: 'bc-coverflow__image bc-coverflow__image--main'
+              }}
+              {{
+                side_image
+                | image_url: width: 720
+                | image_tag:
+                  widths: '240, 360, 540, 720',
+                  sizes: '(min-width: 750px) 22vw, 40vw',
+                  loading: 'lazy',
+                  alt: '',
+                  draggable: 'false',
+                  class: 'bc-coverflow__image bc-coverflow__image--side'
+              }}
+            {%- else -%}
+              {%- capture placeholder -%}product-apparel-{{ forloop.index0 | modulo: 4 | plus: 1 }}{%- endcapture -%}
+              {{ placeholder | placeholder_svg_tag: 'bc-coverflow__image bc-coverflow__image--main placeholder-svg' }}
+              {{ placeholder | placeholder_svg_tag: 'bc-coverflow__image bc-coverflow__image--side placeholder-svg' }}
+            {%- endif -%}
+          </a>
+        {%- endfor -%}
+      {%- else -%}
+        {%- for i in (1..5) -%}
+          {%- assign number = i | prepend: '0' -%}
+          {%- capture placeholder -%}product-apparel-{{ i | modulo: 4 | plus: 1 }}{%- endcapture -%}
+          <a
+            class="bc-coverflow__slide"
+            role="link"
+            aria-disabled="true"
+            data-label="{{ section.settings.label_prefix | append: ' ' | append: number | escape }}"
+            draggable="false"
+          >
+            {{ placeholder | placeholder_svg_tag: 'bc-coverflow__image bc-coverflow__image--main placeholder-svg' }}
+            {{ placeholder | placeholder_svg_tag: 'bc-coverflow__image bc-coverflow__image--side placeholder-svg' }}
+          </a>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+
+    {%- if section.settings.show_arrows -%}
+      <button type="button" class="bc-coverflow__arrow bc-coverflow__arrow--prev" data-direction="-1" aria-label="Previous">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true" focusable="false">
+          <path d="M11 3 5 9l6 6" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+      </button>
+      <button type="button" class="bc-coverflow__arrow bc-coverflow__arrow--next" data-direction="1" aria-label="Next">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true" focusable="false">
+          <path d="m7 3 6 6-6 6" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+      </button>
+    {%- endif -%}
+
+    {%- if section.settings.show_label -%}
+      <p class="bc-coverflow__label" aria-live="polite"></p>
+    {%- endif -%}
+
+    {%- if section.settings.show_counter -%}
+      <div class="bc-coverflow__pager" aria-hidden="true">
+        <span class="bc-coverflow__current">01</span>
+        <span>/</span>
+        <span class="bc-coverflow__total">01</span>
+        <span class="bc-coverflow__bar"><span class="bc-coverflow__bar-fill"></span></span>
+      </div>
+    {%- endif -%}
+  </div>
+  </div>
+</bc-coverflow>
+
+{% stylesheet %}
+  .bc-coverflow {
+    display: block;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  .bc-coverflow,
+  .bc-coverflow *,
+  .bc-coverflow *::before,
+  .bc-coverflow *::after {
+    box-sizing: border-box;
+  }
+  /* Pinned mode: the scroller is taller than the stage and the extra height scrolls through the products */
+  .bc-coverflow--pin .bc-coverflow__scroller {
+    height: calc(var(--bc-cf-height) + (var(--bc-cf-count) - 1) * var(--bc-cf-scroll));
+  }
+  .bc-coverflow--pin .bc-coverflow__stage {
+    position: sticky;
+    top: var(--bc-sticky-top, 0px);
+    height: min(var(--bc-cf-height), calc(100vh - var(--bc-sticky-top, 0px)));
+  }
+  .bc-coverflow__stage {
+    position: relative;
+    width: 100%;
+    height: var(--bc-cf-height);
+    min-height: 460px;
+    overflow: hidden;
+    outline: none;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .bc-coverflow__stage:focus-visible {
+    outline: 2px solid var(--bc-cf-text);
+    outline-offset: -2px;
+  }
+
+  /* Intro */
+  .bc-coverflow__intro {
+    position: absolute;
+    top: 20px;
+    left: 16px;
+    z-index: 4;
+    max-width: 70%;
+    pointer-events: none;
+  }
+  .bc-coverflow__intro > * {
+    pointer-events: auto;
+  }
+  .bc-coverflow .bc-coverflow__heading {
+    margin: 0;
+    font-family: inherit;
+    font-size: var(--bc-cf-heading-size);
+    font-weight: 700;
+    line-height: 0.9;
+    letter-spacing: -0.045em;
+    text-transform: uppercase;
+    color: inherit;
+  }
+  .bc-coverflow__text {
+    margin-top: 14px;
+    max-width: 240px;
+    font-size: 13px;
+    line-height: 1.4;
+    letter-spacing: 0;
+  }
+  .bc-coverflow__text p {
+    margin: 0;
+  }
+  .bc-coverflow .bc-coverflow__button {
+    display: inline-block;
+    margin-top: 18px;
+    padding-bottom: 3px;
+    border-bottom: 1px solid currentColor;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  /* Slides: --bc-cf-offset is the distance from the active slide, set by the script */
+  .bc-coverflow__track {
+    position: absolute;
+    inset: 0;
+  }
+  .bc-coverflow__slide {
+    --bc-cf-offset: 0;
+    --bc-cf-focus: 0;
+    position: absolute;
+    left: 50%;
+    bottom: 12%;
+    z-index: 1;
+    display: block;
+    width: 70vw;
+    max-width: 560px;
+    height: var(--bc-cf-image-height);
+    transform: translateX(calc(-50% + var(--bc-cf-offset) * var(--bc-cf-spacing)));
+    transition: transform var(--bc-cf-duration) cubic-bezier(0.22, 1, 0.36, 1),
+      opacity var(--bc-cf-duration) ease;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .bc-coverflow.is-dragging .bc-coverflow__slide,
+  .bc-coverflow.is-dragging .bc-coverflow__image {
+    transition: none;
+    cursor: grabbing;
+  }
+  .bc-coverflow.is-scrolling .bc-coverflow__slide,
+  .bc-coverflow.is-scrolling .bc-coverflow__image {
+    transition-duration: 250ms;
+    transition-timing-function: ease-out;
+  }
+  .bc-coverflow__slide.is-active {
+    z-index: 2;
+  }
+  .bc-coverflow__slide--far {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .bc-coverflow .bc-coverflow__image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: contain;
+    pointer-events: none;
+    transition: opacity var(--bc-cf-duration) ease, transform var(--bc-cf-duration) cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .bc-coverflow--blend .bc-coverflow__image {
+    mix-blend-mode: multiply;
+  }
+  /* --bc-cf-focus runs from 0 (a side product) to 1 (centered), so the two images crossfade as a product arrives */
+  .bc-coverflow .bc-coverflow__image--main,
+  .bc-coverflow .bc-coverflow__image--side {
+    transform: scale(calc(var(--bc-cf-side-scale) + (1 - var(--bc-cf-side-scale)) * var(--bc-cf-focus)));
+    transform-origin: center 45%;
+  }
+  .bc-coverflow .bc-coverflow__image--main {
+    object-position: center bottom;
+    opacity: var(--bc-cf-focus);
+  }
+  .bc-coverflow .bc-coverflow__image--side {
+    object-position: center;
+    opacity: calc(var(--bc-cf-side-opacity) * (1 - var(--bc-cf-focus)));
+  }
+
+  /* Label, counter and arrows */
+  .bc-coverflow .bc-coverflow__label {
+    position: absolute;
+    left: 16px;
+    bottom: 18px;
+    z-index: 4;
+    margin: 0;
+    max-width: 34%;
+    overflow: hidden;
+    font-size: 10px;
+    line-height: 1.2;
+    letter-spacing: 0.22em;
+    text-overflow: ellipsis;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--bc-cf-muted);
+  }
+  .bc-coverflow__pager {
+    position: absolute;
+    left: 50%;
+    bottom: 18px;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transform: translateX(-50%);
+    font-size: 11px;
+    line-height: 1.2;
+    letter-spacing: 0.18em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .bc-coverflow__bar {
+    position: relative;
+    display: block;
+    width: 64px;
+    height: 1px;
+    margin-left: 12px;
+    background: rgba(128, 128, 128, 0.3);
+  }
+  .bc-coverflow__bar-fill {
+    position: absolute;
+    inset: 0;
+    background: var(--bc-cf-text);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform var(--bc-cf-duration) cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .bc-coverflow .bc-coverflow__arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--bc-cf-text);
+    transform: translateY(-50%);
+    cursor: pointer;
+  }
+  .bc-coverflow .bc-coverflow__arrow[disabled] {
+    opacity: 0.25;
+    cursor: default;
+  }
+  .bc-coverflow__arrow--prev {
+    left: 4px;
+  }
+  .bc-coverflow__arrow--next {
+    right: 4px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .bc-coverflow__intro {
+      top: 50%;
+      left: 37px;
+      max-width: 32%;
+      transform: translateY(-50%);
+    }
+    .bc-coverflow__text {
+      margin-top: 22px;
+      font-size: 15px;
+    }
+    .bc-coverflow__slide {
+      bottom: 10%;
+      width: 34vw;
+    }
+    .bc-coverflow .bc-coverflow__label {
+      left: 37px;
+      bottom: 30px;
+    }
+    .bc-coverflow__pager {
+      bottom: 30px;
+      font-size: 12px;
+    }
+    .bc-coverflow__bar {
+      width: 100px;
+    }
+    .bc-coverflow__arrow--prev {
+      left: 20px;
+    }
+    .bc-coverflow__arrow--next {
+      right: 20px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bc-coverflow__slide,
+    .bc-coverflow .bc-coverflow__image,
+    .bc-coverflow__bar-fill {
+      transition-duration: 1ms;
+    }
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  if (!customElements.get('bc-coverflow')) {
+    customElements.define(
+      'bc-coverflow',
+      class BcCoverflow extends HTMLElement {
+        connectedCallback() {
+          this.scroller = this.querySelector('.bc-coverflow__scroller');
+          this.stage = this.querySelector('.bc-coverflow__stage');
+          this.slides = Array.from(this.querySelectorAll('.bc-coverflow__slide'));
+          this.label = this.querySelector('.bc-coverflow__label');
+          this.current = this.querySelector('.bc-coverflow__current');
+          this.total = this.querySelector('.bc-coverflow__total');
+          this.barFill = this.querySelector('.bc-coverflow__bar-fill');
+          this.arrows = Array.from(this.querySelectorAll('.bc-coverflow__arrow'));
+          this.count = this.slides.length;
+          if (!this.stage || !this.count) return;
+
+          this.pinned = this.classList.contains('bc-coverflow--pin');
+          this.loop = !this.pinned && this.dataset.loop === 'true' && this.count > 4;
+          this.index = this.pinned ? 0 : Math.min(Math.max(Number(this.dataset.start) || 0, 0), this.count - 1);
+          this.moved = false;
+          this.wheelLocked = false;
+
+          if (this.total) this.total.textContent = this.pad(this.count);
+
+          this.slides.forEach((slide, i) => {
+            slide.addEventListener('click', (event) => {
+              if (this.moved) {
+                event.preventDefault();
+                return;
+              }
+              if (i !== this.index) {
+                event.preventDefault();
+                this.goTo(i);
+              }
+            });
+          });
+          this.arrows.forEach((arrow) => {
+            arrow.addEventListener('click', () => this.step(Number(arrow.dataset.direction)));
+          });
+
+          this.stage.addEventListener('keydown', (event) => {
+            if (event.key === 'ArrowRight') this.step(1);
+            if (event.key === 'ArrowLeft') this.step(-1);
+          });
+          this.stage.addEventListener('wheel', (event) => this.onWheel(event), { passive: false });
+          this.stage.addEventListener('pointerdown', (event) => this.onPointerDown(event));
+          this.stage.addEventListener('pointermove', (event) => this.onPointerMove(event));
+          this.stage.addEventListener('pointerup', () => this.onPointerUp());
+          this.stage.addEventListener('pointercancel', () => this.onPointerUp());
+          this.stage.addEventListener('pointerleave', () => this.onPointerUp());
+
+          if (window.Shopify && Shopify.designMode) {
+            this.addEventListener('shopify:block:select', (event) => {
+              const i = this.slides.indexOf(event.target);
+              if (i > -1) this.goTo(i);
+            });
+          }
+
+          if (this.pinned) {
+            this.ticking = false;
+            this.onScroll = () => {
+              if (this.ticking) return;
+              this.ticking = true;
+              requestAnimationFrame(() => {
+                this.ticking = false;
+                this.syncToScroll();
+              });
+            };
+            this.observer = new IntersectionObserver((entries) => {
+              if (entries[0].isIntersecting) {
+                window.addEventListener('scroll', this.onScroll, { passive: true });
+                window.addEventListener('resize', this.onScroll);
+                this.syncToScroll();
+              } else {
+                this.unbind();
+              }
+            });
+            this.observer.observe(this);
+            this.syncToScroll();
+            this.classList.remove('is-scrolling');
+          } else {
+            this.render(this.index);
+          }
+        }
+
+        disconnectedCallback() {
+          if (!this.pinned) return;
+          this.unbind();
+          clearTimeout(this.settleTimer);
+          if (this.observer) this.observer.disconnect();
+        }
+
+        unbind() {
+          window.removeEventListener('scroll', this.onScroll);
+          window.removeEventListener('resize', this.onScroll);
+        }
+
+        pad(number) {
+          return String(number).padStart(2, '0');
+        }
+
+        spacing() {
+          const value = parseFloat(getComputedStyle(this).getPropertyValue('--bc-cf-spacing')) || 33;
+          return (value / 100) * window.innerWidth;
+        }
+
+        // Keeps the pinned stage clear of the theme's sticky header.
+        stickyTop() {
+          const header = document.querySelector('.header-section');
+          const top = header && getComputedStyle(header).position === 'sticky' ? header.offsetHeight : 0;
+          this.style.setProperty('--bc-sticky-top', top + 'px');
+          return top;
+        }
+
+        scrollRange() {
+          const top = this.stickyTop();
+          return {
+            start: this.scroller.getBoundingClientRect().top + window.scrollY - top,
+            distance: Math.max(this.scroller.offsetHeight - this.stage.offsetHeight, 1),
+          };
+        }
+
+        syncToScroll() {
+          const range = this.scrollRange();
+          const ratio = Math.min(Math.max((window.scrollY - range.start) / range.distance, 0), 1);
+          const position = ratio * (this.count - 1);
+          this.index = Math.round(position);
+          this.classList.add('is-scrolling');
+          this.render(position);
+
+          // Once scrolling stops, ease onto the nearest product.
+          clearTimeout(this.settleTimer);
+          this.settleTimer = setTimeout(() => {
+            this.classList.remove('is-scrolling');
+            this.render(this.index);
+          }, 160);
+        }
+
+        step(direction) {
+          this.goTo(this.index + direction);
+        }
+
+        goTo(i) {
+          if (this.loop) {
+            i = (i + this.count) % this.count;
+          } else {
+            i = Math.min(Math.max(i, 0), this.count - 1);
+          }
+
+          if (this.pinned) {
+            const range = this.scrollRange();
+            const top = range.start + (i / (this.count - 1)) * range.distance;
+            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            window.scrollTo({ top: top, behavior: reduced ? 'auto' : 'smooth' });
+            return;
+          }
+
+          this.index = i;
+          this.render(i);
+        }
+
+        render(position) {
+          this.slides.forEach((slide, i) => {
+            let offset = i - position;
+            if (this.loop) {
+              const half = this.count / 2;
+              if (offset > half) offset -= this.count;
+              if (offset < -half) offset += this.count;
+            }
+            const active = i === this.index;
+            slide.style.setProperty('--bc-cf-offset', offset.toFixed(4));
+            slide.style.setProperty('--bc-cf-focus', Math.max(0, 1 - Math.abs(offset)).toFixed(4));
+            slide.classList.toggle('is-active', active);
+            slide.classList.toggle('bc-coverflow__slide--far', Math.abs(offset) > 1.75);
+            slide.tabIndex = active ? 0 : -1;
+            active ? slide.setAttribute('aria-current', 'true') : slide.removeAttribute('aria-current');
+          });
+
+          const label = this.slides[this.index].dataset.label || '';
+          if (this.label && this.label.textContent !== label) this.label.textContent = label;
+          if (this.current) this.current.textContent = this.pad(this.index + 1);
+          if (this.barFill) this.barFill.style.transform = 'scaleX(' + (this.index + 1) / this.count + ')';
+          if (!this.loop) {
+            this.arrows.forEach((arrow) => {
+              const direction = Number(arrow.dataset.direction);
+              arrow.disabled = direction < 0 ? this.index === 0 : this.index === this.count - 1;
+            });
+          }
+        }
+
+        // Only sideways trackpad swipes change products, so vertical page scrolling is never blocked.
+        onWheel(event) {
+          if (Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
+          event.preventDefault();
+          if (this.wheelLocked || Math.abs(event.deltaX) < 12) return;
+          this.wheelLocked = true;
+          this.step(event.deltaX > 0 ? 1 : -1);
+          setTimeout(() => (this.wheelLocked = false), 650);
+        }
+
+        onPointerDown(event) {
+          if (event.pointerType === 'mouse' && event.button !== 0) return;
+          if (event.target.closest('.bc-coverflow__arrow, .bc-coverflow__intro a')) return;
+          this.startX = event.clientX;
+          this.pointerActive = true;
+          this.moved = false;
+          this.drag = 0;
+        }
+
+        onPointerMove(event) {
+          if (!this.pointerActive) return;
+          const distance = event.clientX - this.startX;
+          if (!this.moved && Math.abs(distance) < 8) return;
+          this.moved = true;
+          this.classList.add('is-dragging');
+          this.drag = distance / this.spacing();
+          this.render(this.index - this.drag);
+        }
+
+        onPointerUp() {
+          if (!this.pointerActive) return;
+          this.pointerActive = false;
+          this.classList.remove('is-dragging');
+          const drag = this.drag || 0;
+          this.drag = 0;
+          if (Math.abs(drag) > 0.15) {
+            this.goTo(this.index - Math.max(1, Math.round(Math.abs(drag))) * Math.sign(drag));
+          } else if (this.moved) {
+            this.render(this.index);
+          }
+          // Let the click that follows a drag be ignored, then re-arm.
+          setTimeout(() => (this.moved = false), 0);
+        }
+      }
+    );
+  }
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "BC Coverflow Collection",
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  },
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "info": "Use a new line to break the heading.",
+      "default": "The Jacket\nCollection"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "min": 24,
+      "max": 96,
+      "step": 2,
+      "unit": "px",
+      "label": "Heading size",
+      "default": 52
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Designed for movement.<br>Built for every moment.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link",
+      "info": "Defaults to the selected collection."
+    },
+    {
+      "type": "header",
+      "content": "Products"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection",
+      "info": "Used when no product blocks are added."
+    },
+    {
+      "type": "range",
+      "id": "products_limit",
+      "min": 3,
+      "max": 12,
+      "step": 1,
+      "label": "Products to show",
+      "default": 5
+    },
+    {
+      "type": "range",
+      "id": "start_slide",
+      "min": 1,
+      "max": 12,
+      "step": 1,
+      "label": "Start on product",
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "main_image",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "label": "Product image for the centered product",
+      "default": 1
+    },
+    {
+      "type": "range",
+      "id": "side_image",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "label": "Product image for the side products",
+      "default": 1
+    },
+    {
+      "type": "checkbox",
+      "id": "blend_images",
+      "label": "Blend images into the background",
+      "info": "Hides white or light image backgrounds. Turn off for transparent PNGs on a dark background.",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "pin_on_scroll",
+      "label": "Change products as the page scrolls",
+      "info": "Pins the section while the page scrolls through the products. Always starts on the first product.",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "scroll_per_product",
+      "min": 30,
+      "max": 120,
+      "step": 5,
+      "unit": "vh",
+      "label": "Scroll distance per product",
+      "default": 70
+    },
+    {
+      "type": "checkbox",
+      "id": "loop",
+      "label": "Loop products",
+      "info": "Needs at least 5 products. Not used when products change on scroll.",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "desktop_height",
+      "min": 60,
+      "max": 100,
+      "step": 2,
+      "unit": "vh",
+      "label": "Desktop height",
+      "default": 92
+    },
+    {
+      "type": "range",
+      "id": "mobile_height",
+      "min": 50,
+      "max": 100,
+      "step": 2,
+      "unit": "vh",
+      "label": "Mobile height",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "image_height",
+      "min": 50,
+      "max": 95,
+      "step": 1,
+      "unit": "%",
+      "label": "Product image height on desktop",
+      "default": 88
+    },
+    {
+      "type": "range",
+      "id": "image_height_mobile",
+      "min": 40,
+      "max": 90,
+      "step": 1,
+      "unit": "%",
+      "label": "Product image height on mobile",
+      "default": 62
+    },
+    {
+      "type": "range",
+      "id": "spacing",
+      "min": 20,
+      "max": 45,
+      "step": 1,
+      "unit": "vw",
+      "label": "Distance between products on desktop",
+      "default": 33
+    },
+    {
+      "type": "range",
+      "id": "spacing_mobile",
+      "min": 40,
+      "max": 90,
+      "step": 2,
+      "unit": "vw",
+      "label": "Distance between products on mobile",
+      "default": 62
+    },
+    {
+      "type": "range",
+      "id": "side_scale",
+      "min": 40,
+      "max": 100,
+      "step": 2,
+      "unit": "%",
+      "label": "Side product size",
+      "default": 62
+    },
+    {
+      "type": "range",
+      "id": "side_opacity",
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "label": "Side product opacity",
+      "default": 35
+    },
+    {
+      "type": "range",
+      "id": "transition_duration",
+      "min": 300,
+      "max": 1500,
+      "step": 100,
+      "unit": "ms",
+      "label": "Transition duration",
+      "default": 900
+    },
+    {
+      "type": "header",
+      "content": "Label and counter"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_label",
+      "label": "Show product label",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "label_type",
+      "label": "Product label",
+      "options": [
+        {
+          "value": "prefix",
+          "label": "Prefix and number"
+        },
+        {
+          "value": "title",
+          "label": "Product title"
+        }
+      ],
+      "default": "prefix"
+    },
+    {
+      "type": "text",
+      "id": "label_prefix",
+      "label": "Label prefix",
+      "default": "Jacket"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_counter",
+      "label": "Show counter and progress line",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_arrows",
+      "label": "Show arrows",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "General settings"
+    },
+    {
+      "type": "color_background",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#0a0a0a"
+    },
+    {
+      "type": "color",
+      "id": "muted_color",
+      "label": "Label color",
+      "default": "#8a8a8a"
+    },
+    {
+      "type": "font_picker",
+      "id": "font",
+      "label": "Font",
+      "default": "inter_n7"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Custom attribute"
+    },
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "Custom class"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Centered image",
+          "info": "Optional. A cut-out image on a transparent background works best."
+        },
+        {
+          "type": "image_picker",
+          "id": "side_image",
+          "label": "Side image",
+          "info": "Optional. Shown faded when the product is next to the centered one."
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "BC Coverflow Collection"
+    }
+  ]
+}
+{% endschema %}

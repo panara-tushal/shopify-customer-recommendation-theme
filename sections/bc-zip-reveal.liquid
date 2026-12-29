@@ -1,0 +1,726 @@
+{%- liquid
+  assign font = section.settings.font
+  assign left_image = section.settings.image
+  assign right_image = section.settings.image_right
+  assign mobile_image = section.settings.mobile_image
+  assign background_image = section.settings.background_image
+  assign reveal_words = section.settings.reveal_text | strip | split: ' '
+
+  assign split_single = true
+  if right_image != blank
+    assign split_single = false
+  endif
+
+  assign has_outro = false
+  if reveal_words.size > 0 or section.settings.button_label != blank or section.settings.subheading != blank
+    assign has_outro = true
+  endif
+-%}
+
+{% style %}
+  {{ font | font_face: font_display: 'swap' }}
+  {{ font | font_modify: 'weight', '400' | font_face: font_display: 'swap' }}
+
+  #{{ section.id }} {
+    --bc-zr-height: {{ section.settings.mobile_height }}svh;
+    --bc-zr-scroll: {{ section.settings.scroll_length }}vh;
+    --bc-zr-distance: {{ section.settings.open_distance }}vw;
+    --bc-zr-background: {{ section.settings.background_color }};
+    --bc-zr-text: {{ section.settings.text_color }};
+    --bc-zr-dim: {{ section.settings.dim_opacity | divided_by: 100.0 }};
+    --bc-zr-heading-size: {{ section.settings.heading_size_mobile }}vw;
+    --bc-zr-heading-opacity: {{ section.settings.heading_opacity | divided_by: 100.0 }};
+    --bc-zr-reveal-size: {{ section.settings.reveal_size | times: 0.62 | round }}px;
+    --bc-zr-seam: {{ section.settings.seam_width }}px;
+    --bc-zr-seam-color: {{ section.settings.seam_color }};
+    font-family: {{ font.family }}, {{ font.fallback_families }};
+  }
+
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.72 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.72 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    #{{ section.id }} {
+      --bc-zr-height: {{ section.settings.desktop_height }}vh;
+      --bc-zr-heading-size: {{ section.settings.heading_size }}vw;
+      --bc-zr-reveal-size: {{ section.settings.reveal_size }}px;
+    }
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{% endstyle %}
+
+<bc-zip-reveal
+  id="{{ section.id }}"
+  class="bc-zip-reveal section-{{ section.id }}-padding {{ section.settings.custom_class }}"
+  data-start="{{ section.settings.start_open | divided_by: 100.0 }}"
+  data-outro="{{ has_outro }}"
+  data-fade-heading="{{ section.settings.fade_heading }}"
+>
+  <div class="bc-zip-reveal__scroller">
+    <div class="bc-zip-reveal__sticky">
+      {%- if background_image != blank -%}
+        <div class="bc-zip-reveal__background" aria-hidden="true">
+          <picture>
+            {%- if section.settings.background_image_mobile != blank -%}
+              <source
+                media="(max-width: 749px)"
+                srcset="{{ section.settings.background_image_mobile | image_url: width: 480 }} 480w, {{ section.settings.background_image_mobile | image_url: width: 780 }} 780w, {{ section.settings.background_image_mobile | image_url: width: 1100 }} 1100w"
+                sizes="100vw"
+              >
+            {%- endif -%}
+            {%- capture background_style -%}object-position: {{ background_image.presentation.focal_point }};{%- endcapture -%}
+            {{
+              background_image
+              | image_url: width: 2400
+              | image_tag:
+                widths: '780, 1100, 1500, 1950, 2400',
+                sizes: '100vw',
+                loading: 'lazy',
+                alt: '',
+                style: background_style
+            }}
+          </picture>
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.heading != blank -%}
+        <div class="bc-zip-reveal__intro">
+          <h2 class="bc-zip-reveal__heading">{{ section.settings.heading | escape | newline_to_br }}</h2>
+        </div>
+      {%- endif -%}
+
+      {%- if has_outro -%}
+        <div class="bc-zip-reveal__outro">
+          {%- if section.settings.subheading != blank -%}
+            <p class="bc-zip-reveal__subheading">{{ section.settings.subheading | escape }}</p>
+          {%- endif -%}
+          {%- if reveal_words.size > 0 -%}
+            <p class="bc-zip-reveal__reveal" aria-label="{{ section.settings.reveal_text | strip | escape }}">
+              {%- for word in reveal_words -%}
+                <span class="bc-zip-reveal__word" aria-hidden="true">{{ word | escape }}</span>
+                {{- ' ' -}}
+              {%- endfor -%}
+            </p>
+          {%- endif -%}
+          {%- if section.settings.button_label != blank -%}
+            <a
+              class="bc-zip-reveal__button"
+              {% if section.settings.button_link != blank %}
+                href="{{ section.settings.button_link }}"
+              {% else %}
+                role="link" aria-disabled="true"
+              {% endif %}
+            >
+              {{- section.settings.button_label | escape -}}
+            </a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      {%- for side in (0..1) -%}
+        {%- liquid
+          assign image = left_image
+          assign modifier = 'left'
+          if side == 1
+            assign modifier = 'right'
+            unless split_single
+              assign image = right_image
+            endunless
+          endif
+        -%}
+        <div
+          class="bc-zip-reveal__half bc-zip-reveal__half--{{ modifier }}{% if split_single %} bc-zip-reveal__half--split{% endif %}"
+          aria-hidden="true"
+        >
+          {%- if image != blank -%}
+            <picture>
+              {%- if mobile_image != blank and split_single -%}
+                <source
+                  media="(max-width: 749px)"
+                  srcset="{{ mobile_image | image_url: width: 480 }} 480w, {{ mobile_image | image_url: width: 780 }} 780w, {{ mobile_image | image_url: width: 1100 }} 1100w"
+                  sizes="100vw"
+                >
+              {%- endif -%}
+              {{
+                image
+                | image_url: width: 2400
+                | image_tag:
+                  widths: '780, 1100, 1500, 1950, 2400',
+                  sizes: '100vw',
+                  loading: 'lazy',
+                  alt: '',
+                  class: 'bc-zip-reveal__image'
+              }}
+            </picture>
+          {%- else -%}
+            {{ 'lifestyle-2' | placeholder_svg_tag: 'bc-zip-reveal__image placeholder-svg' }}
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</bc-zip-reveal>
+
+{% stylesheet %}
+  .bc-zip-reveal {
+    display: block;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  .bc-zip-reveal,
+  .bc-zip-reveal *,
+  .bc-zip-reveal *::before,
+  .bc-zip-reveal *::after {
+    box-sizing: border-box;
+  }
+
+  /*
+   * The scroller is taller than the pinned panel; the extra height is the scroll distance.
+   * The script turns that distance into four values between 0 and 1:
+   * --bc-zr-open (image halves), --bc-zr-bg (background image), --bc-zr-head (heading), --bc-zr-outro (text).
+   */
+  .bc-zip-reveal__scroller {
+    --bc-zr-open: 0;
+    --bc-zr-bg: 0;
+    --bc-zr-head: 1;
+    --bc-zr-outro: 0;
+    position: relative;
+    height: calc(var(--bc-zr-height) + var(--bc-zr-scroll));
+  }
+  .bc-zip-reveal__sticky {
+    position: sticky;
+    top: var(--bc-sticky-top, 0px);
+    width: 100%;
+    height: min(var(--bc-zr-height), calc(100vh - var(--bc-sticky-top, 0px)));
+    min-height: 360px;
+    overflow: hidden;
+    background: var(--bc-zr-background);
+    color: var(--bc-zr-text);
+  }
+
+  /* Background image, revealed as the halves open */
+  .bc-zip-reveal__background {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    opacity: var(--bc-zr-bg);
+  }
+  .bc-zip-reveal__background picture {
+    display: contents;
+  }
+  .bc-zip-reveal__background img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+  }
+  .bc-zip-reveal__background::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: #000;
+    opacity: calc(var(--bc-zr-dim) * var(--bc-zr-outro));
+  }
+
+  /* Heading sits behind the two image halves */
+  .bc-zip-reveal__intro,
+  .bc-zip-reveal__outro {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+    text-align: center;
+  }
+  .bc-zip-reveal__intro {
+    opacity: calc(var(--bc-zr-head) * var(--bc-zr-heading-opacity));
+    pointer-events: none;
+  }
+  .bc-zip-reveal .bc-zip-reveal__heading {
+    margin: 0;
+    font-family: inherit;
+    font-size: var(--bc-zr-heading-size);
+    font-weight: 700;
+    line-height: 0.86;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+    color: inherit;
+  }
+
+  /* Text that appears once the image is open */
+  .bc-zip-reveal__outro {
+    gap: 14px;
+    opacity: var(--bc-zr-outro);
+    visibility: hidden;
+  }
+  .bc-zip-reveal__outro--visible {
+    visibility: visible;
+  }
+  .bc-zip-reveal__outro > * {
+    margin: 0;
+  }
+  .bc-zip-reveal .bc-zip-reveal__subheading {
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.3em;
+    text-transform: lowercase;
+    color: inherit;
+  }
+  .bc-zip-reveal .bc-zip-reveal__reveal {
+    max-width: 920px;
+    font-size: var(--bc-zr-reveal-size);
+    font-weight: 700;
+    line-height: 1.18;
+    letter-spacing: -0.01em;
+    color: inherit;
+  }
+  .bc-zip-reveal__word {
+    opacity: 0.4;
+    transition: opacity 0.3s ease;
+  }
+  .bc-zip-reveal__word.is-lit {
+    opacity: 1;
+  }
+  .bc-zip-reveal .bc-zip-reveal__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    margin-top: 10px;
+    padding: 0 26px;
+    border: 1px solid currentColor;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: inherit;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+  .bc-zip-reveal .bc-zip-reveal__button:hover {
+    background: var(--bc-zr-text);
+    color: var(--bc-zr-background);
+  }
+
+  /* Image halves */
+  .bc-zip-reveal__half {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: 3;
+    width: 50%;
+    overflow: hidden;
+    will-change: transform;
+  }
+  .bc-zip-reveal__half--left {
+    left: 0;
+    border-right: calc(var(--bc-zr-seam) / 2) solid var(--bc-zr-seam-color);
+    transform: translate3d(calc(var(--bc-zr-open) * var(--bc-zr-distance) * -1), 0, 0);
+  }
+  .bc-zip-reveal__half--right {
+    right: 0;
+    border-left: calc(var(--bc-zr-seam) / 2) solid var(--bc-zr-seam-color);
+    transform: translate3d(calc(var(--bc-zr-open) * var(--bc-zr-distance)), 0, 0);
+  }
+  .bc-zip-reveal__half picture {
+    display: contents;
+  }
+  .bc-zip-reveal .bc-zip-reveal__image {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+  }
+  .bc-zip-reveal__half--left .bc-zip-reveal__image {
+    left: 0;
+    object-position: right center;
+  }
+  .bc-zip-reveal__half--right .bc-zip-reveal__image {
+    right: 0;
+    object-position: left center;
+  }
+  /* One image shared by both halves: each half shows its own side of it */
+  .bc-zip-reveal__half--split .bc-zip-reveal__image {
+    width: 100vw;
+    object-position: center;
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  if (!customElements.get('bc-zip-reveal')) {
+    customElements.define(
+      'bc-zip-reveal',
+      class BcZipReveal extends HTMLElement {
+        connectedCallback() {
+          this.scroller = this.querySelector('.bc-zip-reveal__scroller');
+          this.sticky = this.querySelector('.bc-zip-reveal__sticky');
+          this.outro = this.querySelector('.bc-zip-reveal__outro');
+          this.words = Array.from(this.querySelectorAll('.bc-zip-reveal__word'));
+          if (!this.scroller || !this.sticky) return;
+
+          this.start = Math.min(Math.max(Number(this.dataset.start) || 0, 0), 1);
+          this.hasOutro = this.dataset.outro === 'true';
+          this.fadeHeading = this.dataset.fadeHeading === 'true';
+          this.ticking = false;
+          this.onScroll = () => {
+            if (this.ticking) return;
+            this.ticking = true;
+            requestAnimationFrame(() => {
+              this.ticking = false;
+              this.update();
+            });
+          };
+
+          this.observer = new IntersectionObserver((entries) => {
+            if (entries[0].isIntersecting) {
+              window.addEventListener('scroll', this.onScroll, { passive: true });
+              window.addEventListener('resize', this.onScroll);
+              this.update();
+            } else {
+              this.unbind();
+            }
+          });
+          this.observer.observe(this);
+          this.update();
+        }
+
+        disconnectedCallback() {
+          this.unbind();
+          if (this.observer) this.observer.disconnect();
+        }
+
+        unbind() {
+          window.removeEventListener('scroll', this.onScroll);
+          window.removeEventListener('resize', this.onScroll);
+        }
+
+        // Share of the scroll (0 to 1) between two points, clamped.
+        between(progress, from, to) {
+          return Math.min(Math.max((progress - from) / (to - from), 0), 1);
+        }
+
+        update() {
+          // Keep the pinned panel clear of the theme's sticky header.
+          const header = document.querySelector('.header-section');
+          const top = header && getComputedStyle(header).position === 'sticky' ? header.offsetHeight : 0;
+          this.style.setProperty('--bc-sticky-top', top + 'px');
+
+          const distance = this.scroller.offsetHeight - this.sticky.offsetHeight;
+          const scrolled = top - this.scroller.getBoundingClientRect().top;
+          const progress = distance > 0 ? Math.min(Math.max(scrolled / distance, 0), 1) : 0;
+
+          // With text to reveal, the image opens in the first half and the text fills in the second.
+          const openEnd = this.hasOutro ? 0.55 : 1;
+          const open = this.start + (1 - this.start) * this.between(progress, 0, openEnd);
+          const background = this.between(progress, 0.04, openEnd * 0.6);
+          const heading = this.fadeHeading ? 1 - this.between(progress, openEnd * 0.55, openEnd * 0.9) : 1;
+          const outro = this.hasOutro ? this.between(progress, 0.5, 0.6) : 0;
+
+          const style = this.scroller.style;
+          style.setProperty('--bc-zr-open', open.toFixed(4));
+          style.setProperty('--bc-zr-bg', background.toFixed(4));
+          style.setProperty('--bc-zr-head', heading.toFixed(4));
+          style.setProperty('--bc-zr-outro', outro.toFixed(4));
+
+          if (this.outro) this.outro.classList.toggle('bc-zip-reveal__outro--visible', outro > 0);
+          if (this.words.length) {
+            const lit = Math.round(this.between(progress, 0.58, 0.94) * this.words.length);
+            this.words.forEach((word, i) => word.classList.toggle('is-lit', i < lit));
+          }
+        }
+      }
+    );
+  }
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "BC Zip Reveal",
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Opening image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image",
+      "info": "Splits down the middle and opens as the page scrolls. If a right image is also set, this one is used for the left half only."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_right",
+      "label": "Right image",
+      "info": "Optional. Use two transparent PNGs to let the heading show between them."
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "Mobile image",
+      "info": "Optional. Replaces the image on mobile when no right image is set."
+    },
+    {
+      "type": "header",
+      "content": "Revealed background"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background image",
+      "info": "Optional. Fades in behind the opening image."
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image_mobile",
+      "label": "Mobile background image"
+    },
+    {
+      "type": "range",
+      "id": "dim_opacity",
+      "min": 0,
+      "max": 90,
+      "step": 5,
+      "unit": "%",
+      "label": "Darken background behind the text",
+      "default": 35
+    },
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "info": "Sits behind the opening image. Use a new line to break the heading.",
+      "default": "Bonkers\nCorner"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "min": 3,
+      "max": 16,
+      "step": 0.5,
+      "unit": "vw",
+      "label": "Heading size on desktop",
+      "default": 9.5
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "min": 6,
+      "max": 24,
+      "step": 0.5,
+      "unit": "vw",
+      "label": "Heading size on mobile",
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "heading_opacity",
+      "min": 20,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "label": "Heading opacity",
+      "default": 100
+    },
+    {
+      "type": "checkbox",
+      "id": "fade_heading",
+      "label": "Fade heading out once open",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Text revealed after opening"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "about us"
+    },
+    {
+      "type": "textarea",
+      "id": "reveal_text",
+      "label": "Text",
+      "info": "Lights up word by word as the page scrolls.",
+      "default": "Modern streetwear with timeless style, quality materials, and refined details. Designed for effortless everyday wear."
+    },
+    {
+      "type": "range",
+      "id": "reveal_size",
+      "min": 18,
+      "max": 64,
+      "step": 2,
+      "unit": "px",
+      "label": "Text size",
+      "default": 44
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "Animation"
+    },
+    {
+      "type": "range",
+      "id": "scroll_length",
+      "min": 50,
+      "max": 400,
+      "step": 10,
+      "unit": "vh",
+      "label": "Scroll distance",
+      "info": "How far the page scrolls while the section stays pinned.",
+      "default": 300
+    },
+    {
+      "type": "range",
+      "id": "open_distance",
+      "min": 10,
+      "max": 50,
+      "step": 1,
+      "unit": "vw",
+      "label": "How far each half moves",
+      "info": "50 moves both halves completely off screen.",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "start_open",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "%",
+      "label": "Opening before scrolling",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "seam_width",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "unit": "px",
+      "label": "Seam width",
+      "default": 0
+    },
+    {
+      "type": "color",
+      "id": "seam_color",
+      "label": "Seam color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "desktop_height",
+      "min": 60,
+      "max": 100,
+      "step": 5,
+      "unit": "vh",
+      "label": "Desktop height",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "mobile_height",
+      "min": 50,
+      "max": 100,
+      "step": 5,
+      "unit": "vh",
+      "label": "Mobile height",
+      "default": 100
+    },
+    {
+      "type": "header",
+      "content": "General settings"
+    },
+    {
+      "type": "color_background",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "font_picker",
+      "id": "font",
+      "label": "Font",
+      "default": "inter_n7"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Custom attribute"
+    },
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "Custom class"
+    }
+  ],
+  "presets": [
+    {
+      "name": "BC Zip Reveal"
+    }
+  ]
+}
+{% endschema %}

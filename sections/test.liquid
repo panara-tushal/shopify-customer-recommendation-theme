@@ -1,0 +1,27 @@
+<h1>Hello World</h1>
+
+{% assign my_objects = shop.metaobjects.metaobject_test.values %}
+
+{% for obj in my_objects %}
+  <div class="metaobject-item">
+    <h2>{{ obj.name.value }}</h2>
+
+    {% if obj.img.value != blank %}
+      {{ obj.img.value | image_url: width: 50 | image_tag }}
+    {% endif %}
+  </div>
+{% endfor %}
+
+
+{% schema %}
+{
+  "name": "Test",
+  "settings": [],
+  "blocks": [],
+  "presets": [
+    {
+      "name": "test"
+    }
+  ]
+}
+{% endschema %}
