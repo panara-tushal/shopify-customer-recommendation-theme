@@ -46,7 +46,7 @@
         "stack_images_on_mobile": false,
         "mobile_content_alignment": "center",
         "show_text_below": false,
-        "image": "shopify://shop_images/cloudy-sky-from-above.jpg"
+        "image": "shopify://shop_images/Screenshot_2026-12-10_at_11.04.34_PM.png"
       }
     },
     "customer_recommendation_k6iLTn": {
@@ -65,7 +65,7 @@
         "full_width": false,
         "show_view_all": true,
         "view_all_style": "solid",
-        "color_scheme": "",
+        "color_scheme": "scheme-3",
         "image_ratio": "adapt",
         "image_shape": "default",
         "show_secondary_image": false,
